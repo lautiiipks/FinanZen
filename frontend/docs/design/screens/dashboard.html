@@ -1,0 +1,1070 @@
+<!DOCTYPE html><html lang="es-AR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio — FinanZen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006037',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B7A4B',
+        'on-primary-container': '#ACFFC8',
+        'primary-soft': '#E8F4E8',
+        'on-primary-soft': '#00391E',
+        'secondary': '#515F74',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D5E3FD',
+        'on-secondary-container': '#233144',
+        'tertiary': '#8B3840',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#A94F57',
+        'on-tertiary-container': '#FFE8E8',
+        'error': '#B22A2C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD7',
+        'on-error-container': '#900D18',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#DAE5DA',
+        'on-surface-variant': '#3F4941',
+        'outline': '#6F7A70',
+        'outline-variant': '#BEC9BE',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#80D9A1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@600;700&amp;family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-[884px] flex flex-col md:flex-row" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Desktop Sidebar (shared shell) -->
+    <aside class="hidden md:flex md:w-64 md:shrink-0 md:flex-col md:justify-between bg-surface-container-lowest border-r border-outline-variant p-xl min-h-[884px] sticky top-0" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-md">
+          <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-lg">account_balance_wallet</span>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">FinanZen</span>
+        </a>
+
+        <nav aria-label="Navegación principal">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-sm">
+            <li>
+              <a href="../dashboard/Dashboard.html" aria-current="page" class="flex items-center gap-md px-lg py-md rounded-md bg-primary-soft text-on-primary-soft font-body text-label-lg">
+                <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+                <span data-design-text-token="label-lg">Inicio</span>
+              </a>
+            </li>
+            <li>
+              <a href="../historial-movimientos/HistorialMovimientos.html" class="flex items-center gap-md px-lg py-md rounded-md text-on-surface-variant hover:bg-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+                <span data-design-text-token="label-lg">Movimientos</span>
+              </a>
+            </li>
+            <li>
+              <a href="../obligaciones/Obligaciones.html" class="flex items-center gap-md px-lg py-md rounded-md text-on-surface-variant hover:bg-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_note</span>
+                <span data-design-text-token="label-lg">Obligaciones</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="bg-surface-container-low rounded-lg p-lg flex flex-col gap-xs">
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Período actual</span>
+        <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Diciembre 2026</span>
+      </div>
+    </aside>
+
+    <!-- Mobile Header (shared shell) -->
+    <header class="md:hidden bg-surface-container-lowest border-b border-outline-variant px-lg py-md flex items-center justify-between sticky top-0 z-20">
+      <a href="../dashboard/Dashboard.html" class="flex items-center gap-sm">
+        <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-title-md">account_balance_wallet</span>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">FinanZen</span>
+      </a>
+      <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant bg-surface-container-low px-md py-xs rounded-full">Diciembre 2026</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-lg py-xl md:p-2xl pb-28 md:pb-2xl">
+      <div id="view-dashboard" data-spa-view="dashboard" class="max-w-4xl mx-auto flex flex-col gap-xl">
+
+        <!-- Page Heading -->
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Tu dinero hoy</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Resumen claro de lo que tenés y lo que ya está reservado para tus cuentas.</p>
+        </div>
+
+        <!-- Hero Card: Disponible Real + Quick Actions -->
+        <section aria-labelledby="disponible-title" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-xl flex flex-col gap-lg">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span id="disponible-title" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface-variant">Disponible real para usar</span>
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-soft text-on-primary-soft font-body text-label-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm">Saldo positivo</span>
+              </span>
+            </div>
+            <p id="dash-real-available" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-primary tabular-nums">$ 214.100</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Tenés <strong id="dash-gross-total" class="text-on-surface font-semibold tabular-nums">$ 425.500</strong> en total, menos <strong id="dash-committed-inline" class="text-warning font-semibold tabular-nums">$ 211.400</strong> de obligaciones pendientes.
+            </p>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md pt-sm">
+            <!-- COMPONENT: button-with-icon -->
+            <a href="../registrar-movimiento/RegistrarMovimiento.html?tipo=ingreso" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm min-h-12 px-lg py-md rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_circle</span>
+              <span data-design-text-token="label-lg">Registrar ingreso</span>
+            </a>
+
+            <!-- COMPONENT: button-destructive -->
+            <a href="../registrar-movimiento/RegistrarMovimiento.html?tipo=gasto" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="inline-flex items-center justify-center gap-sm min-h-12 px-lg py-md rounded-md bg-error text-on-error font-body text-label-lg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">remove_circle</span>
+              <span data-design-text-token="label-lg">Registrar gasto</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Desglose Efectivo vs Transferencia -->
+        <section aria-label="Desglose por medio de pago" class="grid grid-cols-1 sm:grid-cols-2 gap-lg items-stretch">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col justify-between gap-sm h-full">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface-variant">Efectivo</h2>
+              <span class="w-10 h-10 rounded-full bg-surface-container-low text-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-lg">payments</span>
+              </span>
+            </header>
+            <div>
+              <p id="dash-cash-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">$ 85.500</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-xs">Dinero físico disponible</p>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col justify-between gap-sm h-full">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface-variant">Transferencia bancaria</h2>
+              <span class="w-10 h-10 rounded-full bg-surface-container-low text-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-lg">account_balance</span>
+              </span>
+            </header>
+            <div>
+              <p id="dash-bank-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">$ 340.000</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-xs">Cuentas y billeteras virtuales</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Indicador visual de dinero comprometido -->
+        <section aria-labelledby="comprometido-title" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-9 h-9 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">lock_clock</span>
+              </span>
+              <div>
+                <h2 id="comprometido-title" data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Dinero comprometido en obligaciones</h2>
+                <p id="dash-pending-count" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">3 cuentas pendientes de pago este mes</p>
+              </div>
+            </div>
+            <span id="dash-committed-amount" data-design-text-token="title-lg" class="font-headline text-title-lg text-warning tabular-nums">$ 211.400</span>
+          </div>
+
+          <!-- Barra visual simple de proporción -->
+          <div class="flex flex-col gap-xs">
+            <div class="w-full h-3 rounded-full bg-primary-soft overflow-hidden flex" role="img" aria-label="Proporción entre dinero comprometido y disponible real">
+              <div id="dash-committed-bar" class="h-full bg-warning rounded-l-full" style="width: 50%;"></div>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <span id="dash-committed-pct" data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant tabular-nums">50% comprometido</span>
+              <a href="../obligaciones/Obligaciones.html" class="inline-flex items-center gap-xs font-body text-label-md text-primary hover:underline">
+                <span data-design-text-token="label-md">Ver obligaciones</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Últimos movimientos -->
+        <section aria-labelledby="recientes-title" class="flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md">
+            <h2 id="recientes-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Últimos movimientos</h2>
+            <a href="../historial-movimientos/HistorialMovimientos.html" class="inline-flex items-center gap-xs font-body text-label-lg text-primary hover:underline">
+              <span data-design-text-token="label-lg">Ver todos</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- COMPONENT: list-leading-icon -->
+          <ul id="dash-recent-list" data-component-id="list-leading-icon" data-component-type="list" data-component-variant="with-leading-icon" class="bg-surface-container-lowest border border-outline-variant rounded-lg divide-y divide-outline-variant">
+            <li class="px-lg py-md flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-title-lg">arrow_upward</span>
+                </span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Supermercado Día</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Alimentación · Transferencia · Hoy</span>
+                </div>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-error tabular-nums shrink-0">-$ 24.300</span>
+            </li>
+
+            <li class="px-lg py-md flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-title-lg">arrow_upward</span>
+                </span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Verdulería El Sol</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Alimentación · Efectivo · Ayer</span>
+                </div>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-error tabular-nums shrink-0">-$ 8.500</span>
+            </li>
+
+            <li class="px-lg py-md flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="w-10 h-10 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-title-lg">arrow_downward</span>
+                </span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Diseño de folleto</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Trabajo independiente · Efectivo · 12 dic</span>
+                </div>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-primary tabular-nums shrink-0">+$ 45.000</span>
+            </li>
+
+            <li class="px-lg py-md flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="w-10 h-10 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-title-lg">arrow_downward</span>
+                </span>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Sueldo mensual</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Trabajo · Transferencia · 10 dic</span>
+                </div>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-primary tabular-nums shrink-0">+$ 320.000</span>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+
+      <!-- View: Registrar movimiento -->
+      <div id="view-registrar-movimiento" data-spa-view="registrar-movimiento" hidden class="max-w-lg mx-auto flex flex-col gap-xl">
+        <div class="flex items-center justify-between gap-md">
+          <button type="button" data-nav-view="dashboard" aria-label="Volver al inicio" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </button>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Registrar movimiento</h1>
+          <span class="w-11" aria-hidden="true"></span>
+        </div>
+
+        <section id="spa-mov-confirmation" hidden aria-live="polite" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-xl flex flex-col items-center text-center gap-lg">
+          <span class="w-14 h-14 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center" aria-hidden="true">
+            <span class="material-symbols-outlined text-headline-lg">check_circle</span>
+          </span>
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Movimiento guardado</h2>
+            <p id="spa-conf-summary" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">Se registró tu movimiento correctamente.</p>
+          </div>
+          <div class="w-full bg-surface-container-low rounded-lg p-lg flex flex-col gap-sm text-left">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Tipo</span>
+              <span id="spa-conf-tipo" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Gasto</span>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Monto</span>
+              <span id="spa-conf-monto" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tabular-nums">$ 0</span>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Medio</span>
+              <span id="spa-conf-medio" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Efectivo</span>
+            </div>
+          </div>
+          <div class="w-full flex flex-col gap-md">
+            <button type="button" data-nav-view="dashboard" class="inline-flex items-center justify-center min-h-12 px-xl py-md rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Volver al inicio</span>
+            </button>
+            <div class="grid grid-cols-2 gap-md">
+              <button id="spa-btn-another-mov" type="button" class="inline-flex items-center justify-center min-h-12 px-md py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-label-md hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Cargar otro</span>
+              </button>
+              <button type="button" data-nav-view="historial-movimientos" class="inline-flex items-center justify-center min-h-12 px-md py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-label-md hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Ver historial</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <form id="spa-mov-form" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-xl flex flex-col gap-lg">
+          <fieldset class="flex flex-col gap-xs">
+            <legend data-design-text-token="label-md" class="font-body text-label-md text-on-surface mb-xs">¿Qué querés registrar?</legend>
+            <div class="grid grid-cols-2 gap-md">
+              <button type="button" id="spa-tipo-ingreso" aria-pressed="false" class="flex items-center justify-center gap-sm min-h-12 px-md py-md rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-body text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_downward</span>
+                <span data-design-text-token="label-lg">Ingreso</span>
+              </button>
+              <button type="button" id="spa-tipo-gasto" aria-pressed="true" class="flex items-center justify-center gap-sm min-h-12 px-md py-md rounded-md border-2 border-error bg-error-container text-on-error-container font-body text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_upward</span>
+                <span data-design-text-token="label-lg">Gasto</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Monto en pesos</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="absolute left-lg font-headline text-title-lg text-on-surface-variant pointer-events-none">$</span>
+              <input id="spa-input-monto" type="number" min="1" step="1" required placeholder="15000" inputmode="numeric" class="w-full min-h-14 pl-2xl pr-lg py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-headline text-headline-md tabular-nums placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </div>
+          </label>
+
+          <fieldset class="flex flex-col gap-xs">
+            <legend data-design-text-token="label-md" class="font-body text-label-md text-on-surface mb-xs">Medio de pago o recepción</legend>
+            <div class="grid grid-cols-2 gap-md">
+              <button type="button" id="spa-medio-efectivo" aria-pressed="true" class="flex items-center justify-center gap-sm min-h-12 px-md py-md rounded-md border-2 border-primary bg-primary-soft text-on-primary-soft font-body text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+                <span data-design-text-token="label-lg">Efectivo</span>
+              </button>
+              <button type="button" id="spa-medio-transferencia" aria-pressed="false" class="flex items-center justify-center gap-sm min-h-12 px-md py-md rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-body text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+                <span data-design-text-token="label-lg">Transferencia</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Categoría</span>
+            <select id="spa-input-categoria" class="w-full min-h-12 px-lg py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-lg focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option value="Alimentación">Alimentación</option>
+              <option value="Servicios">Servicios</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Salud">Salud</option>
+              <option value="Trabajo">Trabajo</option>
+              <option value="Trabajo independiente">Trabajo independiente</option>
+              <option value="Ventas">Ventas</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Descripción</span>
+            <input id="spa-input-descripcion" type="text" required placeholder="Ej. Compra en verdulería" class="w-full min-h-12 px-lg py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-lg placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Fecha</span>
+            <input id="spa-input-fecha" type="date" value="2026-12-14" required class="w-full min-h-12 px-lg py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-lg tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+
+          <div class="flex flex-col gap-sm pt-sm">
+            <button type="submit" class="inline-flex items-center justify-center min-h-12 px-xl py-md rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Guardar movimiento</span>
+            </button>
+            <button type="button" data-nav-view="dashboard" class="inline-flex items-center justify-center min-h-12 px-xl py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-label-lg hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Cancelar</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- View: Historial de movimientos -->
+      <div id="view-historial-movimientos" data-spa-view="historial-movimientos" hidden class="max-w-4xl mx-auto flex flex-col gap-xl">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Historial de movimientos</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Consultá y filtrá tus ingresos y gastos del mes.</p>
+          </div>
+          <button type="button" data-nav-view="registrar-movimiento" class="inline-flex items-center justify-center gap-sm min-h-12 px-lg py-md rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Nuevo movimiento</span>
+          </button>
+        </div>
+
+        <section aria-label="Totales del mes" class="grid grid-cols-2 gap-md items-stretch">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col gap-xs h-full">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Ingresos del mes</span>
+            <span id="spa-hist-total-in" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">+$ 415.000</span>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col gap-xs h-full">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Gastos del mes</span>
+            <span id="spa-hist-total-out" data-design-text-token="headline-md" class="font-headline text-headline-md text-error tabular-nums">-$ 62.300</span>
+          </div>
+        </section>
+
+        <section aria-label="Filtros de movimientos" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-wrap items-center justify-between gap-md">
+          <div class="flex items-center gap-sm" role="group" aria-label="Filtrar por tipo">
+            <button type="button" data-spa-filter-tipo="todos" aria-pressed="true" class="spa-filter-tipo-btn min-h-10 px-lg py-sm rounded-full bg-primary text-on-primary font-body text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Todos</span>
+            </button>
+            <button type="button" data-spa-filter-tipo="ingreso" aria-pressed="false" class="spa-filter-tipo-btn min-h-10 px-lg py-sm rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-body text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Ingresos</span>
+            </button>
+            <button type="button" data-spa-filter-tipo="gasto" aria-pressed="false" class="spa-filter-tipo-btn min-h-10 px-lg py-sm rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-body text-label-md transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Gastos</span>
+            </button>
+          </div>
+
+          <label class="flex items-center gap-sm">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Categoría:</span>
+            <select id="spa-filter-categoria" class="min-h-10 px-md py-xs rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-label-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option value="todas">Todas</option>
+              <option value="Alimentación">Alimentación</option>
+              <option value="Servicios">Servicios</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Salud">Salud</option>
+              <option value="Trabajo">Trabajo</option>
+              <option value="Trabajo independiente">Trabajo independiente</option>
+              <option value="Ventas">Ventas</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </label>
+        </section>
+
+        <section aria-label="Listado de movimientos" class="flex flex-col gap-md">
+          <span id="spa-hist-count" data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Mostrando 8 movimientos</span>
+          <ul id="spa-hist-list" class="bg-surface-container-lowest border border-outline-variant rounded-lg divide-y divide-outline-variant"></ul>
+          <div id="spa-hist-empty" hidden class="bg-surface-container-lowest border border-outline-variant rounded-lg p-2xl flex flex-col items-center text-center gap-md">
+            <span class="w-12 h-12 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center" aria-hidden="true">
+              <span class="material-symbols-outlined text-headline-md">filter_list_off</span>
+            </span>
+            <p data-design-text-token="title-md" class="font-body text-title-md text-on-surface">No hay movimientos con ese filtro</p>
+            <button id="spa-btn-clear-filters" type="button" class="inline-flex items-center justify-center min-h-10 px-lg py-sm rounded-md bg-primary-soft text-on-primary-soft font-body text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Limpiar filtros</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- View: Obligaciones -->
+      <div id="view-obligaciones" data-spa-view="obligaciones" hidden class="max-w-4xl mx-auto flex flex-col gap-xl">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Obligaciones</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Cuentas por pagar que reservan parte de tu dinero disponible.</p>
+          </div>
+          <button type="button" data-nav-view="registrar-obligacion" class="inline-flex items-center justify-center gap-sm min-h-12 px-lg py-md rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Nueva obligación</span>
+          </button>
+        </div>
+
+        <section aria-label="Impacto en el saldo disponible" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg grid grid-cols-1 sm:grid-cols-3 gap-lg">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Total en cuentas</span>
+            <span id="spa-obl-gross" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">$ 425.500</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Comprometido pendiente</span>
+            <span id="spa-obl-committed" data-design-text-token="headline-md" class="font-headline text-headline-md text-warning tabular-nums">-$ 211.400</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Disponible real</span>
+            <span id="spa-obl-real" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">$ 214.100</span>
+          </div>
+        </section>
+
+        <div class="flex items-center gap-sm border-b border-outline-variant pb-md" role="tablist" aria-label="Estado de obligaciones">
+          <button type="button" role="tab" id="spa-tab-pendientes" aria-selected="true" class="min-h-10 px-lg py-sm rounded-full bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Pendientes (3)</span>
+          </button>
+          <button type="button" role="tab" id="spa-tab-pagadas" aria-selected="false" class="min-h-10 px-lg py-sm rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-body text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Pagadas (2)</span>
+          </button>
+        </div>
+
+        <section id="spa-panel-pendientes" aria-labelledby="spa-tab-pendientes" class="grid grid-cols-1 md:grid-cols-2 gap-lg"></section>
+        <section id="spa-panel-pagadas" hidden aria-labelledby="spa-tab-pagadas" class="flex flex-col gap-md"></section>
+      </div>
+
+      <!-- View: Registrar obligación -->
+      <div id="view-registrar-obligacion" data-spa-view="registrar-obligacion" hidden class="max-w-lg mx-auto flex flex-col gap-xl">
+        <div class="flex items-center justify-between gap-md">
+          <button type="button" data-nav-view="obligaciones" aria-label="Volver a obligaciones" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </button>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Nueva obligación</h1>
+          <span class="w-11" aria-hidden="true"></span>
+        </div>
+
+        <section id="spa-obl-confirmation" hidden aria-live="polite" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-xl flex flex-col items-center text-center gap-lg">
+          <span class="w-14 h-14 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center" aria-hidden="true">
+            <span class="material-symbols-outlined text-headline-lg">check_circle</span>
+          </span>
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Obligación guardada</h2>
+            <p id="spa-obl-conf-summary" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">Ya reservamos este importe en tu saldo comprometido.</p>
+          </div>
+          <div class="w-full flex flex-col gap-md">
+            <button type="button" data-nav-view="obligaciones" class="inline-flex items-center justify-center min-h-12 px-xl py-md rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Ver obligaciones</span>
+            </button>
+            <button type="button" data-nav-view="dashboard" class="inline-flex items-center justify-center min-h-12 px-xl py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-label-lg hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Volver al inicio</span>
+            </button>
+          </div>
+        </section>
+
+        <form id="spa-obl-form" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-xl flex flex-col gap-lg">
+          <div class="bg-warning-container text-on-warning-container rounded-md p-md flex items-start gap-sm">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">info</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-warning-container text-pretty">El importe que cargues acá se descuenta automáticamente de tu disponible real hasta que lo marques como pagado.</p>
+          </div>
+
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Nombre de la cuenta o pago</span>
+            <input id="spa-obl-nombre" type="text" required placeholder="Ej. Expensas o Seguro del auto" class="w-full min-h-12 px-lg py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-lg placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Importe a pagar</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="absolute left-lg font-headline text-title-lg text-on-surface-variant pointer-events-none">$</span>
+              <input id="spa-obl-monto" type="number" min="1" step="1" required placeholder="28000" inputmode="numeric" class="w-full min-h-14 pl-2xl pr-lg py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-headline text-headline-md tabular-nums placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Fecha de vencimiento</span>
+            <input id="spa-obl-fecha" type="date" value="2026-12-25" required class="w-full min-h-12 px-lg py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-lg tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+
+          <div class="flex flex-col gap-sm pt-sm">
+            <button type="submit" class="inline-flex items-center justify-center min-h-12 px-xl py-md rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Guardar obligación</span>
+            </button>
+            <button type="button" data-nav-view="obligaciones" class="inline-flex items-center justify-center min-h-12 px-xl py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-label-lg hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Cancelar</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation (shared shell) -->
+    <nav aria-label="Navegación inferior" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant">
+      <ul class="grid grid-cols-3">
+        <li>
+          <a href="../dashboard/Dashboard.html" data-nav-target="dashboard" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-sm min-h-14 text-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="../historial-movimientos/HistorialMovimientos.html" data-nav-target="historial-movimientos" class="flex flex-col items-center justify-center gap-xs py-sm min-h-14 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">Movimientos</span>
+          </a>
+        </li>
+        <li>
+          <a href="../obligaciones/Obligaciones.html" data-nav-target="obligaciones" class="flex flex-col items-center justify-center gap-xs py-sm min-h-14 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_note</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">Obligaciones</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var state = {
+        cash: 85500,
+        bank: 340000,
+        movements: [
+          { tipo: 'gasto', monto: 24300, categoria: 'Alimentación', descripcion: 'Supermercado Día', medio: 'Transferencia', fechaTexto: 'Hoy' },
+          { tipo: 'gasto', monto: 8500, categoria: 'Alimentación', descripcion: 'Verdulería El Sol', medio: 'Efectivo', fechaTexto: 'Ayer' },
+          { tipo: 'ingreso', monto: 45000, categoria: 'Trabajo independiente', descripcion: 'Diseño de folleto', medio: 'Efectivo', fechaTexto: '12 dic' },
+          { tipo: 'gasto', monto: 13700, categoria: 'Salud', descripcion: 'Farmacia Central', medio: 'Transferencia', fechaTexto: '11 dic' },
+          { tipo: 'ingreso', monto: 320000, categoria: 'Trabajo', descripcion: 'Sueldo mensual', medio: 'Transferencia', fechaTexto: '10 dic' },
+          { tipo: 'gasto', monto: 6000, categoria: 'Transporte', descripcion: 'Carga SUBE y transporte', medio: 'Efectivo', fechaTexto: '09 dic' },
+          { tipo: 'ingreso', monto: 50000, categoria: 'Ventas', descripcion: 'Venta bicicleta usada', medio: 'Efectivo', fechaTexto: '07 dic' },
+          { tipo: 'gasto', monto: 9800, categoria: 'Servicios', descripcion: 'Gas Metrogas', medio: 'Transferencia', fechaTexto: '05 dic' }
+        ],
+        obligations: [
+          { id: 'obl-1', nombre: 'Alquiler departamento', monto: 185000, vencimiento: '16 dic', urgente: true, pagada: false },
+          { id: 'obl-2', nombre: 'Internet Fibertel', monto: 14200, vencimiento: '20 dic', urgente: false, pagada: false },
+          { id: 'obl-3', nombre: 'Luz Edesur', monto: 12200, vencimiento: '22 dic', urgente: false, pagada: false },
+          { id: 'obl-4', nombre: 'Gas Metrogas', monto: 9800, vencimiento: 'Pagada 05 dic', urgente: false, pagada: true },
+          { id: 'obl-5', nombre: 'Telefonía móvil', monto: 11500, vencimiento: 'Pagada 03 dic', urgente: false, pagada: true }
+        ],
+        filterTipo: 'todos',
+        filterCat: 'todas',
+        movTipo: 'gasto',
+        movMedio: 'Efectivo'
+      };
+
+      function formatARS(n) {
+        return '$ ' + Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function renderAll() {
+        var pending = state.obligations.filter(function (o) { return !o.pagada; });
+        var paid = state.obligations.filter(function (o) { return o.pagada; });
+        var committed = pending.reduce(function (acc, o) { return acc + Number(o.monto); }, 0);
+        var gross = state.cash + state.bank;
+        var realAvailable = gross - committed;
+        var pct = gross > 0 ? Math.min(100, Math.round((committed / gross) * 100)) : 0;
+
+        // Dashboard metrics
+        document.getElementById('dash-cash-total').textContent = formatARS(state.cash);
+        document.getElementById('dash-bank-total').textContent = formatARS(state.bank);
+        document.getElementById('dash-gross-total').textContent = formatARS(gross);
+        document.getElementById('dash-committed-inline').textContent = formatARS(committed);
+        document.getElementById('dash-committed-amount').textContent = formatARS(committed);
+        document.getElementById('dash-real-available').textContent = (realAvailable < 0 ? '-' : '') + formatARS(realAvailable);
+        document.getElementById('dash-pending-count').textContent = pending.length + (pending.length === 1 ? ' cuenta pendiente de pago este mes' : ' cuentas pendientes de pago este mes');
+        document.getElementById('dash-committed-bar').style.width = pct + '%';
+        document.getElementById('dash-committed-pct').textContent = pct + '% comprometido';
+
+        // Dashboard recent 4
+        var dashList = document.getElementById('dash-recent-list');
+        dashList.innerHTML = '';
+        state.movements.slice(0, 4).forEach(function (m) {
+          var isIncome = m.tipo === 'ingreso';
+          var li = document.createElement('li');
+          li.className = 'px-lg py-md flex items-center justify-between gap-md';
+          li.innerHTML =
+            '<div class="flex items-center gap-md min-w-0">' +
+              '<span class="w-10 h-10 rounded-full ' + (isIncome ? 'bg-primary-soft text-on-primary-soft' : 'bg-error-container text-on-error-container') + ' flex items-center justify-center shrink-0" aria-hidden="true">' +
+                '<span class="material-symbols-outlined text-title-lg">' + (isIncome ? 'arrow_downward' : 'arrow_upward') + '</span>' +
+              '</span>' +
+              '<div class="flex flex-col min-w-0">' +
+                '<span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">' + m.descripcion + '</span>' +
+                '<span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">' + m.categoria + ' · ' + m.medio + ' · ' + m.fechaTexto + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<span data-design-text-token="title-md" class="font-headline text-title-md ' + (isIncome ? 'text-primary' : 'text-error') + ' tabular-nums shrink-0">' + (isIncome ? '+' : '-') + formatARS(m.monto) + '</span>';
+          dashList.appendChild(li);
+        });
+
+        // Historial totals & list
+        var totalIn = 0;
+        var totalOut = 0;
+        state.movements.forEach(function (m) {
+          if (m.tipo === 'ingreso') totalIn += Number(m.monto);
+          else totalOut += Number(m.monto);
+        });
+        document.getElementById('spa-hist-total-in').textContent = '+' + formatARS(totalIn);
+        document.getElementById('spa-hist-total-out').textContent = '-' + formatARS(totalOut);
+
+        var filtered = state.movements.filter(function (m) {
+          return (state.filterTipo === 'todos' || m.tipo === state.filterTipo) &&
+                 (state.filterCat === 'todas' || m.categoria === state.filterCat);
+        });
+        var histList = document.getElementById('spa-hist-list');
+        var histEmpty = document.getElementById('spa-hist-empty');
+        document.getElementById('spa-hist-count').textContent = 'Mostrando ' + filtered.length + (filtered.length === 1 ? ' movimiento' : ' movimientos');
+        histList.innerHTML = '';
+        if (filtered.length === 0) {
+          histList.hidden = true;
+          histEmpty.hidden = false;
+        } else {
+          histList.hidden = false;
+          histEmpty.hidden = true;
+          filtered.forEach(function (m) {
+            var isIncome = m.tipo === 'ingreso';
+            var li = document.createElement('li');
+            li.className = 'px-lg py-md flex items-center justify-between gap-md';
+            li.innerHTML =
+              '<div class="flex items-center gap-md min-w-0">' +
+                '<span class="w-10 h-10 rounded-full ' + (isIncome ? 'bg-primary-soft text-on-primary-soft' : 'bg-error-container text-on-error-container') + ' flex items-center justify-center shrink-0" aria-hidden="true">' +
+                  '<span class="material-symbols-outlined text-title-lg">' + (isIncome ? 'arrow_downward' : 'arrow_upward') + '</span>' +
+                '</span>' +
+                '<div class="flex flex-col min-w-0">' +
+                  '<span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">' + m.descripcion + '</span>' +
+                  '<span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">' + m.categoria + ' · ' + m.medio + ' · ' + m.fechaTexto + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<span data-design-text-token="title-md" class="font-headline text-title-md ' + (isIncome ? 'text-primary' : 'text-error') + ' tabular-nums shrink-0">' + (isIncome ? '+' : '-') + formatARS(m.monto) + '</span>';
+            histList.appendChild(li);
+          });
+        }
+
+        // Obligaciones
+        document.getElementById('spa-obl-gross').textContent = formatARS(gross);
+        document.getElementById('spa-obl-committed').textContent = '-' + formatARS(committed);
+        document.getElementById('spa-obl-real').textContent = (realAvailable < 0 ? '-' : '') + formatARS(realAvailable);
+        document.getElementById('spa-tab-pendientes').querySelector('span').textContent = 'Pendientes (' + pending.length + ')';
+        document.getElementById('spa-tab-pagadas').querySelector('span').textContent = 'Pagadas (' + paid.length + ')';
+
+        var panelPend = document.getElementById('spa-panel-pendientes');
+        panelPend.innerHTML = '';
+        if (pending.length === 0) {
+          panelPend.innerHTML = '<div class="md:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-lg p-2xl text-center"><p data-design-text-token="title-md" class="font-body text-title-md text-on-surface">No tenés obligaciones pendientes</p><p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-xs">Todo tu dinero disponible está libre para usar.</p></div>';
+        } else {
+          pending.forEach(function (o) {
+            var card = document.createElement('article');
+            card.className = 'bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col justify-between gap-md h-full';
+            card.innerHTML =
+              '<header class="flex items-start justify-between gap-md">' +
+                '<div class="flex flex-col gap-xs">' +
+                  '<h2 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">' + o.nombre + '</h2>' +
+                  '<span data-design-text-token="label-md" class="inline-flex items-center gap-xs font-body text-label-md ' + (o.urgente ? 'text-error' : 'text-on-surface-variant') + '">' +
+                    (o.urgente ? '<span class="material-symbols-outlined text-body-md" aria-hidden="true">warning</span>' : '') +
+                    'Vence el ' + o.vencimiento +
+                  '</span>' +
+                '</div>' +
+                '<span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tabular-nums shrink-0">' + formatARS(o.monto) + '</span>' +
+              '</header>' +
+              '<footer class="flex items-center justify-end pt-sm border-t border-outline-variant">' +
+                '<button type="button" data-spa-pay-id="' + o.id + '" class="inline-flex items-center justify-center gap-xs min-h-10 px-lg py-sm rounded-md bg-primary-soft text-on-primary-soft font-body text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">' +
+                  '<span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>' +
+                  '<span data-design-text-token="label-md">Marcar como pagada</span>' +
+                '</button>' +
+              '</footer>';
+            panelPend.appendChild(card);
+          });
+
+          panelPend.querySelectorAll('[data-spa-pay-id]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var id = btn.getAttribute('data-spa-pay-id');
+              state.obligations.forEach(function (o) {
+                if (o.id === id) {
+                  o.pagada = true;
+                  o.vencimiento = 'Pagada hoy';
+                }
+              });
+              renderAll();
+            });
+          });
+        }
+
+        var panelPag = document.getElementById('spa-panel-pagadas');
+        panelPag.innerHTML = '';
+        var ul = document.createElement('ul');
+        ul.className = 'bg-surface-container-lowest border border-outline-variant rounded-lg divide-y divide-outline-variant';
+        paid.forEach(function (o) {
+          var li = document.createElement('li');
+          li.className = 'px-lg py-md flex items-center justify-between gap-md';
+          li.innerHTML =
+            '<div class="flex items-center gap-md min-w-0">' +
+              '<span class="w-10 h-10 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center shrink-0" aria-hidden="true">' +
+                '<span class="material-symbols-outlined text-title-lg">check_circle</span>' +
+              '</span>' +
+              '<div class="flex flex-col min-w-0">' +
+                '<span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">' + o.nombre + '</span>' +
+                '<span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">' + o.vencimiento + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface-variant tabular-nums shrink-0">' + formatARS(o.monto) + '</span>';
+          ul.appendChild(li);
+        });
+        panelPag.appendChild(ul);
+      }
+
+      function showView(viewName, opts) {
+        document.querySelectorAll('[data-spa-view]').forEach(function (el) {
+          el.hidden = el.getAttribute('data-spa-view') !== viewName;
+        });
+
+        // Update nav active states
+        var navGroup = viewName === 'registrar-movimiento' ? 'historial-movimientos' : (viewName === 'registrar-obligacion' ? 'obligaciones' : viewName);
+        document.querySelectorAll('nav a[href]').forEach(function (a) {
+          var href = a.getAttribute('href') || '';
+          var isMatch = (navGroup === 'dashboard' && href.indexOf('Dashboard.html') !== -1) ||
+                        (navGroup === 'historial-movimientos' && href.indexOf('HistorialMovimientos.html') !== -1) ||
+                        (navGroup === 'obligaciones' && href.indexOf('Obligaciones.html') !== -1);
+          var isMobileNav = a.closest('nav').classList.contains('md:hidden');
+          if (isMobileNav) {
+            a.className = isMatch
+              ? 'flex flex-col items-center justify-center gap-xs py-sm min-h-14 text-primary'
+              : 'flex flex-col items-center justify-center gap-xs py-sm min-h-14 text-on-surface-variant hover:text-on-surface';
+          } else {
+            a.className = isMatch
+              ? 'flex items-center gap-md px-lg py-md rounded-md bg-primary-soft text-on-primary-soft font-body text-label-lg'
+              : 'flex items-center gap-md px-lg py-md rounded-md text-on-surface-variant hover:bg-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change';
+          }
+          var icon = a.querySelector('.material-symbols-outlined');
+          if (icon) icon.style.fontVariationSettings = isMatch ? "'FILL' 1" : "'FILL' 0";
+        });
+
+        if (viewName === 'registrar-movimiento') {
+          document.getElementById('spa-mov-confirmation').hidden = true;
+          document.getElementById('spa-mov-form').hidden = false;
+          if (opts && opts.tipo) setMovTipo(opts.tipo);
+        }
+        if (viewName === 'registrar-obligacion') {
+          document.getElementById('spa-obl-confirmation').hidden = true;
+          document.getElementById('spa-obl-form').hidden = false;
+        }
+        window.scrollTo(0, 0);
+      }
+
+      // Intercept internal links so navigation works inside srcdoc canvas preview
+      document.addEventListener('click', function (e) {
+        var trigger = e.target.closest('[data-nav-view], a[href*=".html"]');
+        if (!trigger) return;
+        e.preventDefault();
+        var explicit = trigger.getAttribute('data-nav-view');
+        if (explicit) {
+          showView(explicit);
+          return;
+        }
+        var href = trigger.getAttribute('href') || '';
+        if (href.indexOf('RegistrarMovimiento.html') !== -1) {
+          var tipo = href.indexOf('tipo=ingreso') !== -1 ? 'ingreso' : 'gasto';
+          showView('registrar-movimiento', { tipo: tipo });
+        } else if (href.indexOf('HistorialMovimientos.html') !== -1) {
+          showView('historial-movimientos');
+        } else if (href.indexOf('Obligaciones.html') !== -1) {
+          showView('obligaciones');
+        } else if (href.indexOf('RegistrarObligacion.html') !== -1) {
+          showView('registrar-obligacion');
+        } else if (href.indexOf('Dashboard.html') !== -1) {
+          showView('dashboard');
+        }
+      });
+
+      // Movement form controls
+      var btnIng = document.getElementById('spa-tipo-ingreso');
+      var btnGas = document.getElementById('spa-tipo-gasto');
+      var btnEfe = document.getElementById('spa-medio-efectivo');
+      var btnTra = document.getElementById('spa-medio-transferencia');
+      var catSel = document.getElementById('spa-input-categoria');
+
+      function setMovTipo(t) {
+        state.movTipo = t;
+        if (t === 'ingreso') {
+          btnIng.setAttribute('aria-pressed', 'true');
+          btnIng.className = 'flex items-center justify-center gap-sm min-h-12 px-md py-md rounded-md border-2 border-primary bg-primary-soft text-on-primary-soft font-body text-label-lg transition-colors duration-state-change ease-state-change';
+          btnGas.setAttribute('aria-pressed', 'false');
+          btnGas.className = 'flex items-center justify-center gap-sm min-h-12 px-md py-md rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-body text-label-lg transition-colors duration-state-change ease-state-change';
+          catSel.value = 'Trabajo';
+        } else {
+          btnGas.setAttribute('aria-pressed', 'true');
+          btnGas.className = 'flex items-center justify-center gap-sm min-h-12 px-md py-md rounded-md border-2 border-error bg-error-container text-on-error-container font-body text-label-lg transition-colors duration-state-change ease-state-change';
+          btnIng.setAttribute('aria-pressed', 'false');
+          btnIng.className = 'flex items-center justify-center gap-sm min-h-12 px-md py-md rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-body text-label-lg transition-colors duration-state-change ease-state-change';
+          catSel.value = 'Alimentación';
+        }
+      }
+
+      function setMovMedio(m) {
+        state.movMedio = m;
+        if (m === 'Efectivo') {
+          btnEfe.setAttribute('aria-pressed', 'true');
+          btnEfe.className = 'flex items-center justify-center gap-sm min-h-12 px-md py-md rounded-md border-2 border-primary bg-primary-soft text-on-primary-soft font-body text-label-lg transition-colors duration-state-change ease-state-change';
+          btnTra.setAttribute('aria-pressed', 'false');
+          btnTra.className = 'flex items-center justify-center gap-sm min-h-12 px-md py-md rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-body text-label-lg transition-colors duration-state-change ease-state-change';
+        } else {
+          btnTra.setAttribute('aria-pressed', 'true');
+          btnTra.className = 'flex items-center justify-center gap-sm min-h-12 px-md py-md rounded-md border-2 border-primary bg-primary-soft text-on-primary-soft font-body text-label-lg transition-colors duration-state-change ease-state-change';
+          btnEfe.setAttribute('aria-pressed', 'false');
+          btnEfe.className = 'flex items-center justify-center gap-sm min-h-12 px-md py-md rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant font-body text-label-lg transition-colors duration-state-change ease-state-change';
+        }
+      }
+
+      btnIng.addEventListener('click', function () { setMovTipo('ingreso'); });
+      btnGas.addEventListener('click', function () { setMovTipo('gasto'); });
+      btnEfe.addEventListener('click', function () { setMovMedio('Efectivo'); });
+      btnTra.addEventListener('click', function () { setMovMedio('Transferencia'); });
+
+      document.getElementById('spa-mov-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var monto = Number(document.getElementById('spa-input-monto').value || 0);
+        var categoria = catSel.value;
+        var descripcion = document.getElementById('spa-input-descripcion').value.trim();
+        var fecha = document.getElementById('spa-input-fecha').value;
+        var fechaTexto = fecha === '2026-12-14' ? 'Hoy' : fecha.split('-').reverse().slice(0, 2).join('/');
+
+        var delta = state.movTipo === 'ingreso' ? monto : -monto;
+        if (state.movMedio === 'Efectivo') state.cash += delta;
+        else state.bank += delta;
+
+        state.movements.unshift({
+          tipo: state.movTipo,
+          monto: monto,
+          categoria: categoria,
+          descripcion: descripcion,
+          medio: state.movMedio,
+          fechaTexto: fechaTexto
+        });
+
+        document.getElementById('spa-conf-tipo').textContent = state.movTipo === 'ingreso' ? 'Ingreso' : 'Gasto';
+        document.getElementById('spa-conf-monto').textContent = (state.movTipo === 'ingreso' ? '+' : '-') + formatARS(monto);
+        document.getElementById('spa-conf-monto').className = 'font-headline text-title-lg tabular-nums ' + (state.movTipo === 'ingreso' ? 'text-primary' : 'text-error');
+        document.getElementById('spa-conf-medio').textContent = state.movMedio;
+        document.getElementById('spa-conf-summary').textContent = 'Se registró "' + descripcion + '" en ' + categoria + '.';
+
+        document.getElementById('spa-mov-form').hidden = true;
+        document.getElementById('spa-mov-confirmation').hidden = false;
+        renderAll();
+      });
+
+      document.getElementById('spa-btn-another-mov').addEventListener('click', function () {
+        document.getElementById('spa-mov-form').reset();
+        document.getElementById('spa-input-fecha').value = '2026-12-14';
+        document.getElementById('spa-mov-confirmation').hidden = true;
+        document.getElementById('spa-mov-form').hidden = false;
+      });
+
+      // Historial filters
+      var filterBtns = document.querySelectorAll('.spa-filter-tipo-btn');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.filterTipo = btn.getAttribute('data-spa-filter-tipo');
+          filterBtns.forEach(function (b) {
+            var sel = b === btn;
+            b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+            b.className = sel
+              ? 'spa-filter-tipo-btn min-h-10 px-lg py-sm rounded-full bg-primary text-on-primary font-body text-label-md transition-colors duration-state-change ease-state-change'
+              : 'spa-filter-tipo-btn min-h-10 px-lg py-sm rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-body text-label-md transition-colors duration-state-change ease-state-change';
+          });
+          renderAll();
+        });
+      });
+
+      document.getElementById('spa-filter-categoria').addEventListener('change', function (e) {
+        state.filterCat = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('spa-btn-clear-filters').addEventListener('click', function () {
+        state.filterTipo = 'todos';
+        state.filterCat = 'todas';
+        document.getElementById('spa-filter-categoria').value = 'todas';
+        filterBtns[0].click();
+      });
+
+      // Obligaciones tabs & form
+      var tabPend = document.getElementById('spa-tab-pendientes');
+      var tabPag = document.getElementById('spa-tab-pagadas');
+      tabPend.addEventListener('click', function () {
+        tabPend.setAttribute('aria-selected', 'true');
+        tabPend.className = 'min-h-10 px-lg py-sm rounded-full bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change';
+        tabPag.setAttribute('aria-selected', 'false');
+        tabPag.className = 'min-h-10 px-lg py-sm rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-body text-label-lg transition-colors duration-state-change ease-state-change';
+        document.getElementById('spa-panel-pendientes').hidden = false;
+        document.getElementById('spa-panel-pagadas').hidden = true;
+      });
+      tabPag.addEventListener('click', function () {
+        tabPag.setAttribute('aria-selected', 'true');
+        tabPag.className = 'min-h-10 px-lg py-sm rounded-full bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change';
+        tabPend.setAttribute('aria-selected', 'false');
+        tabPend.className = 'min-h-10 px-lg py-sm rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-body text-label-lg transition-colors duration-state-change ease-state-change';
+        document.getElementById('spa-panel-pagadas').hidden = false;
+        document.getElementById('spa-panel-pendientes').hidden = true;
+      });
+
+      document.getElementById('spa-obl-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nombre = document.getElementById('spa-obl-nombre').value.trim();
+        var monto = Number(document.getElementById('spa-obl-monto').value || 0);
+        var fecha = document.getElementById('spa-obl-fecha').value;
+        var parts = fecha.split('-');
+        var meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+        var fechaTexto = parts.length === 3 ? (parseInt(parts[2], 10) + ' ' + meses[parseInt(parts[1], 10) - 1]) : fecha;
+
+        state.obligations.unshift({
+          id: 'obl-custom-' + Date.now(),
+          nombre: nombre,
+          monto: monto,
+          vencimiento: fechaTexto,
+          urgente: false,
+          pagada: false
+        });
+
+        document.getElementById('spa-obl-conf-summary').textContent = 'Ya reservamos ' + formatARS(monto) + ' para "' + nombre + '".';
+        document.getElementById('spa-obl-form').hidden = true;
+        document.getElementById('spa-obl-confirmation').hidden = false;
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>

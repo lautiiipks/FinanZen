@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="es-AR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración — FinanZen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006037',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B7A4B',
+        'on-primary-container': '#ACFFC8',
+        'primary-soft': '#E8F4E8',
+        'on-primary-soft': '#00391E',
+        'secondary': '#515F74',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D5E3FD',
+        'on-secondary-container': '#233144',
+        'tertiary': '#8B3840',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#A94F57',
+        'on-tertiary-container': '#FFE8E8',
+        'error': '#B22A2C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD7',
+        'on-error-container': '#900D18',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#DAE5DA',
+        'on-surface-variant': '#3F4941',
+        'outline': '#6F7A70',
+        'outline-variant': '#BEC9BE',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#80D9A1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@600;700&amp;family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-[884px] flex flex-col md:flex-row" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Desktop Sidebar (shared shell) -->
+    <aside class="hidden md:flex md:w-64 md:shrink-0 md:flex-col md:justify-between bg-surface-container-lowest border-r border-outline-variant p-xl min-h-[884px] sticky top-0" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-md">
+          <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-lg">account_balance_wallet</span>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">FinanZen</span>
+        </a>
+
+        <nav aria-label="Navegación principal">
+          <ul class="flex flex-col gap-sm">
+            <li>
+              <a href="../dashboard/Dashboard.html" class="flex items-center gap-md px-lg py-md rounded-md text-on-surface-variant hover:bg-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+                <span data-design-text-token="label-lg">Inicio</span>
+              </a>
+            </li>
+            <li>
+              <a href="../historial-movimientos/HistorialMovimientos.html" class="flex items-center gap-md px-lg py-md rounded-md text-on-surface-variant hover:bg-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+                <span data-design-text-token="label-lg">Movimientos</span>
+              </a>
+            </li>
+            <li>
+              <a href="../obligaciones/Obligaciones.html" class="flex items-center gap-md px-lg py-md rounded-md text-on-surface-variant hover:bg-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_note</span>
+                <span data-design-text-token="label-lg">Obligaciones</span>
+              </a>
+            </li>
+            <li>
+              <a href="../cuentas-medios-pago/CuentasMediosPago.html" class="flex items-center gap-md px-lg py-md rounded-md text-on-surface-variant hover:bg-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+                <span data-design-text-token="label-lg">Cuentas</span>
+              </a>
+            </li>
+            <li>
+              <a href="../categorias/Categorias.html" class="flex items-center gap-md px-lg py-md rounded-md text-on-surface-variant hover:bg-surface-container-low font-body text-label-lg transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">category</span>
+                <span data-design-text-token="label-lg">Categorías</span>
+              </a>
+            </li>
+            <li>
+              <a href="../configuracion/Configuracion.html" aria-current="page" class="flex items-center gap-md px-lg py-md rounded-md bg-primary-soft text-on-primary-soft font-body text-label-lg">
+                <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+                <span data-design-text-token="label-lg">Configuración</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="bg-surface-container-low rounded-lg p-lg flex flex-col gap-xs">
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Período actual</span>
+        <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Diciembre 2026</span>
+      </div>
+    </aside>
+
+    <!-- Mobile Header (shared shell) -->
+    <header class="md:hidden bg-surface-container-lowest border-b border-outline-variant px-lg py-md flex items-center justify-between sticky top-0 z-20">
+      <a href="../dashboard/Dashboard.html" class="flex items-center gap-sm">
+        <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-title-md">account_balance_wallet</span>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">FinanZen</span>
+      </a>
+      <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant bg-surface-container-low px-md py-xs rounded-full">Diciembre 2026</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-lg py-xl md:p-2xl pb-28 md:pb-2xl">
+      <div class="max-w-2xl mx-auto flex flex-col gap-xl">
+
+        <!-- Title -->
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Configuración</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Ajustá la moneda, cómo se muestran tus saldos y la administración de tus datos.</p>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="cfg-banner" hidden role="status" class="bg-primary-soft text-on-primary-soft rounded-lg p-md flex items-center gap-sm">
+          <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">check_circle</span>
+          <span id="cfg-banner-text" data-design-text-token="body-md" class="font-body text-body-md">Preferencia guardada.</span>
+        </div>
+
+        <!-- Moneda y Preferencias generales -->
+        <section aria-labelledby="cfg-general-title" class="flex flex-col gap-md">
+          <h2 id="cfg-general-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Moneda y visualización</h2>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl divide-y divide-outline-variant">
+            <div class="px-lg py-lg flex flex-wrap items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="cfg-currency" data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Moneda principal</label>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Símbolo usado en saldos y movimientos</span>
+              </div>
+              <select id="cfg-currency" class="min-h-11 px-md py-sm rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                <option value="ARS" selected>Peso argentino ($)</option>
+                <option value="USD">Dólar (US$)</option>
+              </select>
+            </div>
+
+            <div class="px-lg py-lg flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs pr-md">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Descontar obligaciones del disponible</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Mostrar en el inicio el dinero libre después de cuentas pendientes</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" id="toggle-obligations" class="cfg-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full bg-primary transition-colors duration-state-change ease-state-change">
+                <span class="pointer-events-none inline-block h-6 w-6 translate-x-5 translate-y-0.5 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+
+            <div class="px-lg py-lg flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs pr-md">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Mostrar centavos</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Incluir decimales en los importes principales</span>
+              </div>
+              <button type="button" role="switch" aria-checked="false" id="toggle-cents" class="cfg-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full bg-outline-variant transition-colors duration-state-change ease-state-change">
+                <span class="pointer-events-none inline-block h-6 w-6 translate-x-0.5 translate-y-0.5 rounded-full bg-surface-container-lowest transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Accesos rápidos de configuración -->
+        <section aria-labelledby="cfg-shortcuts-title" class="flex flex-col gap-md">
+          <h2 id="cfg-shortcuts-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Organización</h2>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl divide-y divide-outline-variant">
+            <a href="../cuentas-medios-pago/CuentasMediosPago.html" class="px-lg py-lg flex items-center justify-between gap-md hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">account_balance</span>
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Cuentas y medios de pago</span>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+            <a href="../categorias/Categorias.html" class="px-lg py-lg flex items-center justify-between gap-md hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">category</span>
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Categorías de ingresos y gastos</span>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+            <a href="../configuracion-inicial/ConfiguracionInicial.html" class="px-lg py-lg flex items-center justify-between gap-md hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-md">
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">restart_alt</span>
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Ajustar saldos iniciales</span>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Administración de datos -->
+        <section aria-labelledby="cfg-data-title" class="flex flex-col gap-md">
+          <h2 id="cfg-data-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Tus datos</h2>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col gap-md">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Tus movimientos y obligaciones se guardan en este dispositivo. Podés reiniciar los datos de ejemplo o borrar todo para empezar de cero.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <button id="btn-reset-demo" type="button" class="inline-flex items-center justify-center gap-sm min-h-12 px-lg py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-label-lg hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">refresh</span>
+                <span data-design-text-token="label-lg">Restablecer ejemplo</span>
+              </button>
+              <button id="btn-clear-data" type="button" class="inline-flex items-center justify-center gap-sm min-h-12 px-lg py-md rounded-md bg-surface-container-lowest border border-outline-variant text-error font-body text-label-lg hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete_forever</span>
+                <span data-design-text-token="label-lg">Borrar mis datos</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation (shared shell) -->
+    <nav aria-label="Navegación inferior" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant">
+      <ul class="grid grid-cols-3">
+        <li>
+          <a href="../dashboard/Dashboard.html" class="flex flex-col items-center justify-center gap-xs py-sm min-h-14 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="../historial-movimientos/HistorialMovimientos.html" class="flex flex-col items-center justify-center gap-xs py-sm min-h-14 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">Movimientos</span>
+          </a>
+        </li>
+        <li>
+          <a href="../obligaciones/Obligaciones.html" class="flex flex-col items-center justify-center gap-xs py-sm min-h-14 text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_note</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">Obligaciones</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var banner = document.getElementById('cfg-banner');
+      var bannerText = document.getElementById('cfg-banner-text');
+
+      function showNotice(msg) {
+        bannerText.textContent = msg;
+        banner.hidden = false;
+      }
+
+      document.getElementById('cfg-currency').addEventListener('change', function (e) {
+        showNotice('Moneda actualizada a ' + (e.target.value === 'USD' ? 'Dólar (US$)' : 'Peso argentino ($)') + '.');
+      });
+
+      document.querySelectorAll('.cfg-switch').forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          var checked = sw.getAttribute('aria-checked') === 'true';
+          var next = !checked;
+          sw.setAttribute('aria-checked', next ? 'true' : 'false');
+          var knob = sw.querySelector('span');
+          if (next) {
+            sw.className = 'cfg-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full bg-primary transition-colors duration-state-change ease-state-change';
+            knob.className = 'pointer-events-none inline-block h-6 w-6 translate-x-5 translate-y-0.5 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change';
+          } else {
+            sw.className = 'cfg-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full bg-outline-variant transition-colors duration-state-change ease-state-change';
+            knob.className = 'pointer-events-none inline-block h-6 w-6 translate-x-0.5 translate-y-0.5 rounded-full bg-surface-container-lowest transition-transform duration-state-change ease-state-change';
+          }
+          showNotice('Preferencia de visualización actualizada.');
+        });
+      });
+
+      document.getElementById('btn-reset-demo').addEventListener('click', function () {
+        showNotice('Se restablecieron los datos de ejemplo.');
+      });
+
+      document.getElementById('btn-clear-data').addEventListener('click', function () {
+        showNotice('Los datos locales fueron borrados.');
+      });
+    })();
+  </script>
+
+
+</body></html>

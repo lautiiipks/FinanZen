@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="es-AR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar obligación — FinanZen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006037',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B7A4B',
+        'on-primary-container': '#ACFFC8',
+        'primary-soft': '#E8F4E8',
+        'on-primary-soft': '#00391E',
+        'secondary': '#515F74',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D5E3FD',
+        'on-secondary-container': '#233144',
+        'tertiary': '#8B3840',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#A94F57',
+        'on-tertiary-container': '#FFE8E8',
+        'error': '#B22A2C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD7',
+        'on-error-container': '#900D18',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'background': '#F8F9FF',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FF',
+        'surface-dim': '#CBDBF5',
+        'surface-bright': '#F8F9FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EFF4FF',
+        'surface-container': '#E5EEFF',
+        'surface-container-high': '#DCE9FF',
+        'surface-container-highest': '#D3E4FE',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#DAE5DA',
+        'on-surface-variant': '#3F4941',
+        'outline': '#6F7A70',
+        'outline-variant': '#BEC9BE',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#80D9A1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@600;700&amp;family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header (Task Flow) -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant px-lg py-md sticky top-0 z-20">
+      <div class="max-w-lg mx-auto flex items-center justify-between gap-md">
+        <!-- COMPONENT: button-icon -->
+        <a href="../obligaciones/Obligaciones.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Volver a obligaciones" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Nueva obligación</h1>
+        <span class="w-11" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <!-- Main Form Container -->
+    <main class="flex-1 px-lg py-xl md:py-2xl">
+      <div class="max-w-lg mx-auto flex flex-col gap-xl">
+
+        <!-- Confirmation State (hidden until submit) -->
+        <section id="obl-confirmation" hidden aria-live="polite" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-xl flex flex-col items-center text-center gap-lg">
+          <span class="w-14 h-14 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center" aria-hidden="true">
+            <span class="material-symbols-outlined text-headline-lg">check_circle</span>
+          </span>
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Obligación guardada</h2>
+            <p id="obl-conf-summary" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">Ya reservamos este importe en tu saldo comprometido.</p>
+          </div>
+
+          <div class="w-full bg-surface-container-low rounded-lg p-lg flex flex-col gap-sm text-left">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Cuenta o pago</span>
+              <span id="obl-conf-nombre" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Expensas</span>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Importe comprometido</span>
+              <span id="obl-conf-monto" data-design-text-token="title-lg" class="font-headline text-title-lg text-warning tabular-nums">$ 0</span>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Vencimiento</span>
+              <span id="obl-conf-fecha" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface tabular-nums">25 dic</span>
+            </div>
+          </div>
+
+          <div class="w-full flex flex-col gap-md">
+            <a href="../obligaciones/Obligaciones.html" class="inline-flex items-center justify-center min-h-12 px-xl py-md rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Ver obligaciones</span>
+            </a>
+            <a href="../dashboard/Dashboard.html" class="inline-flex items-center justify-center min-h-12 px-xl py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-label-lg hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Volver al inicio</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Form -->
+        <form id="obl-form" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-xl flex flex-col gap-lg">
+          <div class="bg-warning-container text-on-warning-container rounded-md p-md flex items-start gap-sm">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">info</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-warning-container text-pretty">El importe que cargues acá se descuenta automáticamente de tu disponible real hasta que lo marques como pagado.</p>
+          </div>
+
+          <!-- Nombre -->
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Nombre de la cuenta o pago</span>
+            <input id="obl-nombre" type="text" required placeholder="Ej. Expensas o Seguro del auto" class="w-full min-h-12 px-lg py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-lg placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+
+          <!-- Importe -->
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Importe a pagar</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="absolute left-lg font-headline text-title-lg text-on-surface-variant pointer-events-none">$</span>
+              <input id="obl-monto" type="number" min="1" step="1" required placeholder="28000" inputmode="numeric" class="w-full min-h-14 pl-2xl pr-lg py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-headline text-headline-md tabular-nums placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </div>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Ingresá el monto aproximado o exacto sin puntos ni comas</span>
+          </label>
+
+          <!-- Fecha de vencimiento -->
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Fecha de vencimiento</span>
+            <input id="obl-fecha" type="date" value="2026-12-25" required class="w-full min-h-12 px-lg py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-lg tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+
+          <!-- Submit & Cancel -->
+          <div class="flex flex-col gap-sm pt-sm">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center min-h-12 px-xl py-md rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Guardar obligación</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="../obligaciones/Obligaciones.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center min-h-12 px-xl py-md rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-label-lg hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Cancelar</span>
+            </a>
+          </div>
+        </form>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      function formatARS(n) {
+        return '$ ' + Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      var form = document.getElementById('obl-form');
+      var conf = document.getElementById('obl-confirmation');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nombre = document.getElementById('obl-nombre').value.trim();
+        var monto = Number(document.getElementById('obl-monto').value || 0);
+        var fecha = document.getElementById('obl-fecha').value;
+        var parts = fecha.split('-');
+        var meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+        var fechaTexto = parts.length === 3 ? (parseInt(parts[2], 10) + ' ' + meses[parseInt(parts[1], 10) - 1]) : fecha;
+
+        try {
+          var list = JSON.parse(sessionStorage.getItem('finanzen_obligations') || '[]');
+          list.push({
+            id: 'obl-custom-' + Date.now(),
+            nombre: nombre,
+            monto: monto,
+            vencimiento: fechaTexto,
+            urgente: false,
+            pagada: false
+          });
+          sessionStorage.setItem('finanzen_obligations', JSON.stringify(list));
+        } catch (err) {}
+
+        document.getElementById('obl-conf-nombre').textContent = nombre;
+        document.getElementById('obl-conf-monto').textContent = formatARS(monto);
+        document.getElementById('obl-conf-fecha').textContent = fechaTexto;
+        document.getElementById('obl-conf-summary').textContent = 'Ya reservamos ' + formatARS(monto) + ' para "' + nombre + '".';
+
+        form.hidden = true;
+        conf.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

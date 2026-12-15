@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum tipo_movimiento {
+  ingreso
+  gasto
+}
+
+enum tipo_cuenta {
+  efectivo
+  transferencia
+}
+
+enum tipo_categoria {
+  ingreso
+  gasto
+}
+
+enum estado_obligacion {
+  pendiente
+  pagada
+}
+
+model usuario {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  nombre     String
+  email      String   @unique
+  created_at DateTime @default(now()) @db.Timestamptz
+
+  cuentas      cuenta[]
+  movimientos  movimiento[]
+  obligaciones obligacion[]
+}
+
+model cuenta {
+  id         String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  usuario_id String      @db.Uuid
+  nombre     String
+  tipo       tipo_cuenta
+  activa     Boolean     @default(true)
+  created_at DateTime    @default(now()) @db.Timestamptz
+
+  usuario     usuario      @relation(fields: [usuario_id], references: [id], onDelete: Cascade)
+  movimientos movimiento[]
+}
+
+model categoria {
+  id     String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  nombre String
+  tipo   tipo_categoria
+  activa Boolean        @default(true)
+
+  movimientos movimiento[]
+}
+
+model movimiento {
+  id           String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  usuario_id   String          @db.Uuid
+  cuenta_id    String          @db.Uuid
+  categoria_id String          @db.Uuid
+  tipo         tipo_movimiento
+  monto        Decimal         @db.Decimal(12, 2) // CHECK (monto > 0) en migración SQL
+  descripcion  String?
+  fecha        DateTime        @db.Date
+  created_at   DateTime        @default(now()) @db.Timestamptz
+
+  usuario    usuario     @relation(fields: [usuario_id], references: [id], onDelete: Cascade)
+  cuenta     cuenta      @relation(fields: [cuenta_id], references: [id])
+  categoria  categoria   @relation(fields: [categoria_id], references: [id])
+  obligacion obligacion?
+}
+
+model obligacion {
+  id                 String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  usuario_id         String            @db.Uuid
+  nombre             String
+  monto              Decimal           @db.Decimal(12, 2) // CHECK (monto > 0) en migración SQL
+  fecha_vencimiento  DateTime          @db.Date
+  estado             estado_obligacion @default(pendiente)
+  fecha_pago         DateTime?         @db.Date
+  movimiento_pago_id String?           @unique @db.Uuid
+  created_at         DateTime          @default(now()) @db.Timestamptz
+
+  usuario         usuario     @relation(fields: [usuario_id], references: [id], onDelete: Cascade)
+  movimiento_pago movimiento? @relation(fields: [movimiento_pago_id], references: [id], onDelete: SetNull)
+}

@@ -1,5 +1,6 @@
-// Catálogos de referencia alineados con backend/docs/modelo-de-datos.md y los mocks del backend
-export const MOCK_USER_ID = '11111111-1111-4111-8111-111111111111';
+// Catálogos de referencia alineados con backend/prisma/seed.js y backend/docs/modelo-de-datos.md
+export const SEED_USER_ID = '00000000-0000-4000-8000-000000000001';
+export const MOCK_USER_ID = SEED_USER_ID;
 
 export const MOVEMENT_TYPES = [
   { value: 'gasto', label: 'Gasto' },
@@ -13,23 +14,23 @@ export const ACCOUNT_TYPES = [
 
 export const ACCOUNTS = [
   {
-    id: '22222222-2222-4222-8222-222222222221',
+    id: '00000000-0000-4000-8000-000000000101',
     nombre: 'Billetera Efectivo',
     tipo: 'efectivo'
   },
   {
-    id: '22222222-2222-4222-8222-222222222222',
+    id: '00000000-0000-4000-8000-000000000102',
     nombre: 'Cuenta Bancaria',
     tipo: 'transferencia'
   }
 ];
 
 export const CATEGORIES = [
-  { id: '33333333-3333-4333-8333-333333333331', nombre: 'Salario', tipo: 'ingreso' },
-  { id: '33333333-3333-4333-8333-333333333332', nombre: 'Freelance', tipo: 'ingreso' },
-  { id: '33333333-3333-4333-8333-333333333333', nombre: 'Alimentación', tipo: 'gasto' },
-  { id: '33333333-3333-4333-8333-333333333334', nombre: 'Servicios', tipo: 'gasto' },
-  { id: '33333333-3333-4333-8333-333333333335', nombre: 'Transporte', tipo: 'gasto' }
+  { id: '00000000-0000-4000-8000-000000000201', nombre: 'Salario', tipo: 'ingreso' },
+  { id: '00000000-0000-4000-8000-000000000202', nombre: 'Freelance', tipo: 'ingreso' },
+  { id: '00000000-0000-4000-8000-000000000203', nombre: 'Alimentación', tipo: 'gasto' },
+  { id: '00000000-0000-4000-8000-000000000204', nombre: 'Servicios', tipo: 'gasto' },
+  { id: '00000000-0000-4000-8000-000000000205', nombre: 'Transporte', tipo: 'gasto' }
 ];
 
 /** Retorna la fecha local actual en formato YYYY-MM-DD. */
@@ -39,4 +40,24 @@ export const getTodayIsoDate = () => {
   const month = String(now.getMonth() + 1).padStart(2, '0');
   const day = String(now.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
+};
+
+/** Formatea una fecha YYYY-MM-DD o ISO a DD/MM/YYYY sin desfase por zona horaria. */
+export const formatDisplayDate = (value) => {
+  if (!value) return '—';
+  const isoPart = String(value).slice(0, 10);
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoPart);
+  if (!match) return isoPart;
+  const [, year, month, day] = match;
+  return `${day}/${month}/${year}`;
+};
+
+/** Formatea un monto numérico positivo en formato moneda es-AR con 2 decimales. */
+export const formatAmount = (value) => {
+  const num = Number(value);
+  const safe = Number.isFinite(num) ? Math.abs(num) : 0;
+  return safe.toLocaleString('es-AR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
 };

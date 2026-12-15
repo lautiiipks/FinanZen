@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { create, update } from '../services/movements.service.js';
+import { getAll as getAllAccounts } from '../services/accounts.service.js';
 import {
   ACCOUNTS,
   CATEGORIES,
-  MOCK_USER_ID,
   MOVEMENT_TYPES,
+  SEED_USER_ID,
   getTodayIsoDate
 } from '../constants/catalogs.js';
 
@@ -13,6 +14,7 @@ const getDefaultCategoryForType = (tipo) =>
 
 /** Formulario para registrar o editar ingresos y gastos según el modelo de datos. */
 function MovementForm({ editingMovement, onCreated, onCancelEdit }) {
+  const [accounts, setAccounts] = useState(ACCOUNTS);
   const [tipo, setTipo] = useState('gasto');
   const [categoriaId, setCategoriaId] = useState(() =>
     getDefaultCategoryForType('gasto')
@@ -26,12 +28,46 @@ function MovementForm({ editingMovement, onCreated, onCancelEdit }) {
 
   const isEditing = Boolean(editingMovement);
   const availableCategories = CATEGORIES.filter((cat) => cat.tipo === tipo);
+  const selectableAccounts = accounts.filter(
+    (acc) => acc.activa !== false || acc.id === editingMovement?.cuenta_id
+  );
+
+  // Carga las cuentas reales desde /api/accounts para mantener sincronizado el selector
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadAccounts = async () => {
+      try {
+        const data = await getAllAccounts();
+        if (!cancelled && Array.isArray(data) && data.length > 0) {
+          setAccounts(data);
+          if (!editingMovement) {
+            const firstActive = data.find((acc) => acc.activa !== false) || data[0];
+            setCuentaId((prev) =>
+              data.some((acc) => acc.id === prev && acc.activa !== false)
+                ? prev
+                : firstActive?.id || ''
+            );
+          }
+        }
+      } catch {
+        // Conserva el catálogo fallback si falla la carga inicial de cuentas
+      }
+    };
+
+    loadAccounts();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   /** Restaura el formulario a los valores iniciales de alta. */
-  const resetForm = () => {
+  const resetForm = (accountsSource = accounts) => {
+    const firstActive = accountsSource.find((acc) => acc.activa !== false) || accountsSource[0];
     setTipo('gasto');
     setCategoriaId(getDefaultCategoryForType('gasto'));
-    setCuentaId(ACCOUNTS[0]?.id || '');
+    setCuentaId(firstActive?.id || '');
     setMonto('');
     setDescripcion('');
     setFecha(getTodayIsoDate());
@@ -46,18 +82,19 @@ function MovementForm({ editingMovement, onCreated, onCancelEdit }) {
         editingMovement.categoria_id ||
           getDefaultCategoryForType(editingMovement.tipo || 'gasto')
       );
-      setCuentaId(editingMovement.cuenta_id || ACCOUNTS[0]?.id || '');
+      setCuentaId(editingMovement.cuenta_id || accounts[0]?.id || '');
       setMonto(
         editingMovement.monto !== undefined && editingMovement.monto !== null
           ? String(editingMovement.monto)
           : ''
       );
       setDescripcion(editingMovement.descripcion ?? '');
-      setFecha(editingMovement.fecha || getTodayIsoDate());
+      setFecha(String(editingMovement.fecha || getTodayIsoDate()).slice(0, 10));
       setError('');
     } else {
-      resetForm();
+      resetForm(accounts);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [editingMovement]);
 
   /** Cambia el tipo de movimiento y selecciona la primera categoría compatible. */
@@ -70,6 +107,13 @@ function MovementForm({ editingMovement, onCreated, onCancelEdit }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+
+    const parsedAmount = Number(Number(monto).toFixed(2));
+    if (!Number.isFinite(parsedAmount) || parsedAmount <= 0) {
+      setError('El monto debe ser un número mayor a 0.');
+      return;
+    }
+
     setSubmitting(true);
 
     try {
@@ -77,7 +121,7 @@ function MovementForm({ editingMovement, onCreated, onCancelEdit }) {
         cuenta_id: cuentaId,
         categoria_id: categoriaId,
         tipo,
-        monto: Number(monto),
+        monto: parsedAmount,
         descripcion: descripcion.trim() || null,
         fecha
       };
@@ -88,7 +132,7 @@ function MovementForm({ editingMovement, onCreated, onCancelEdit }) {
         if (onCreated) onCreated('update');
       } else {
         await create({
-          usuario_id: MOCK_USER_ID,
+          usuario_id: SEED_USER_ID,
           ...payload
         });
         resetForm();
@@ -131,7 +175,7 @@ function MovementForm({ editingMovement, onCreated, onCancelEdit }) {
         )}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
+      <fieldset disabled={submitting} className="grid grid-cols-1 md:grid-cols-2 gap-md border-0 p-0 m-0">
         <label className="flex flex-col gap-xs">
           <span className="font-body text-label-md text-on-surface-variant">
             Tipo
@@ -178,9 +222,10 @@ function MovementForm({ editingMovement, onCreated, onCancelEdit }) {
             className="min-h-12 px-md py-sm rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
             required
           >
-            {ACCOUNTS.map((acc) => (
+            {selectableAccounts.map((acc) => (
               <option key={acc.id} value={acc.id}>
-                {acc.tipo} — {acc.nombre}
+                {acc.tipo === 'efectivo' ? 'Efectivo' : 'Transferencia'} — {acc.nombre}
+                {acc.activa === false ? ' (Inactiva)' : ''}
               </option>
             ))}
           </select>
@@ -227,7 +272,7 @@ function MovementForm({ editingMovement, onCreated, onCancelEdit }) {
             className="min-h-12 px-md py-sm rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
           />
         </label>
-      </div>
+      </fieldset>
 
       {error && (
         <p
@@ -252,7 +297,7 @@ function MovementForm({ editingMovement, onCreated, onCancelEdit }) {
 
         <button
           type="submit"
-          disabled={submitting}
+          disabled={submitting || !cuentaId || !categoriaId}
           className="inline-flex items-center justify-center gap-sm min-h-12 px-lg py-md rounded-md bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container disabled:opacity-60 transition-colors duration-[120ms] ease-state-change cursor-pointer"
         >
           <span className="material-symbols-outlined text-title-lg" aria-hidden="true">

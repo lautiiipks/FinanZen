@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
 import { getAll, remove } from '../services/movements.service.js';
-import { ACCOUNTS, CATEGORIES } from '../constants/catalogs.js';
+import { getAll as getAllAccounts } from '../services/accounts.service.js';
+import {
+  ACCOUNTS,
+  CATEGORIES,
+  formatAmount,
+  formatDisplayDate
+} from '../constants/catalogs.js';
 
 const TYPE_FILTERS = [
   { value: 'todos', label: 'Todos' },
@@ -10,17 +16,28 @@ const TYPE_FILTERS = [
 
 const getCategoryName = (categoriaId) => {
   const category = CATEGORIES.find((c) => c.id === categoriaId);
-  return category ? category.nombre : categoriaId;
+  return category ? category.nombre : 'Sin categoría';
 };
 
-const getPaymentMethodLabel = (cuentaId) => {
-  const account = ACCOUNTS.find((a) => a.id === cuentaId);
-  return account ? `${account.tipo} (${account.nombre})` : cuentaId;
+const getPaymentMethodLabel = (cuentaId, accounts) => {
+  const account = accounts.find((a) => a.id === cuentaId);
+  if (!account) return 'Cuenta no disponible';
+  const typeLabel = account.tipo === 'efectivo' ? 'Efectivo' : 'Transferencia';
+  return `${typeLabel} (${account.nombre})`;
 };
+
+/** Ordena movimientos del más reciente al más antiguo por fecha y created_at. */
+const sortMovementsNewestFirst = (list) =>
+  [...list].sort((a, b) => {
+    const dateCompare = String(b.fecha || '').localeCompare(String(a.fecha || ''));
+    if (dateCompare !== 0) return dateCompare;
+    return String(b.created_at || '').localeCompare(String(a.created_at || ''));
+  });
 
 /** Lista los movimientos financieros, filtra por tipo y maneja estados loading, error y empty. */
 function MovementList({ refreshTrigger, onEdit, onDeleted }) {
   const [movements, setMovements] = useState([]);
+  const [accounts, setAccounts] = useState(ACCOUNTS);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [actionError, setActionError] = useState('');
@@ -36,11 +53,19 @@ function MovementList({ refreshTrigger, onEdit, onDeleted }) {
       setLoading(true);
       setError('');
       setActionError('');
+      setConfirmDeleteId(null);
 
       try {
-        const data = await getAll();
+        const [movementsData, accountsData] = await Promise.all([
+          getAll(),
+          getAllAccounts().catch(() => null)
+        ]);
+
         if (!cancelled) {
-          setMovements(Array.isArray(data) ? data : []);
+          setMovements(Array.isArray(movementsData) ? movementsData : []);
+          if (Array.isArray(accountsData) && accountsData.length > 0) {
+            setAccounts(accountsData);
+          }
         }
       } catch {
         if (!cancelled) {
@@ -65,6 +90,12 @@ function MovementList({ refreshTrigger, onEdit, onDeleted }) {
     setRetryTrigger((prev) => prev + 1);
   };
 
+  /** Cambia la pestaña de filtro y limpia cualquier confirmación pendiente. */
+  const handleFilterChange = (nextTipo) => {
+    setFilterTipo(nextTipo);
+    setConfirmDeleteId(null);
+  };
+
   /** Confirma y ejecuta la eliminación de un movimiento mediante remove(id). */
   const handleConfirmDelete = async (id) => {
     setActionError('');
@@ -75,6 +106,7 @@ function MovementList({ refreshTrigger, onEdit, onDeleted }) {
       setConfirmDeleteId(null);
       if (onDeleted) onDeleted(id);
     } catch (err) {
+      setConfirmDeleteId(null);
       setActionError(
         err.response?.data?.data?.message ||
           err.response?.data?.message ||
@@ -85,10 +117,11 @@ function MovementList({ refreshTrigger, onEdit, onDeleted }) {
     }
   };
 
-  const filteredMovements =
+  const filteredMovements = sortMovementsNewestFirst(
     filterTipo === 'todos'
       ? movements
-      : movements.filter((mov) => mov.tipo === filterTipo);
+      : movements.filter((mov) => mov.tipo === filterTipo)
+  );
 
   return (
     <section aria-label="Listado de movimientos" className="flex flex-col gap-md">
@@ -117,7 +150,7 @@ function MovementList({ refreshTrigger, onEdit, onDeleted }) {
               key={tab.value}
               type="button"
               aria-pressed={isActive}
-              onClick={() => setFilterTipo(tab.value)}
+              onClick={() => handleFilterChange(tab.value)}
               className={`min-h-10 px-lg py-sm rounded-full font-body text-label-md transition-colors duration-[120ms] ease-state-change cursor-pointer ${
                 isActive
                   ? 'bg-primary text-on-primary'
@@ -200,6 +233,15 @@ function MovementList({ refreshTrigger, onEdit, onDeleted }) {
               ? 'No hay movimientos cargados. Registrá el primero.'
               : 'No hay movimientos para el filtro seleccionado.'}
           </p>
+          {movements.length > 0 && filterTipo !== 'todos' && (
+            <button
+              type="button"
+              onClick={() => handleFilterChange('todos')}
+              className="inline-flex items-center justify-center min-h-10 px-lg py-sm rounded-md bg-primary-soft text-on-primary-soft hover:bg-primary hover:text-on-primary font-body text-label-md transition-colors duration-[120ms] ease-state-change cursor-pointer"
+            >
+              Ver todos
+            </button>
+          )}
         </div>
       )}
 
@@ -209,6 +251,7 @@ function MovementList({ refreshTrigger, onEdit, onDeleted }) {
             const isIncome = mov.tipo === 'ingreso';
             const isConfirming = confirmDeleteId === mov.id;
             const isDeleting = deletingId === mov.id;
+            const categoryName = getCategoryName(mov.categoria_id);
 
             return (
               <li
@@ -225,17 +268,18 @@ function MovementList({ refreshTrigger, onEdit, onDeleted }) {
                     aria-hidden="true"
                   >
                     <span className="material-symbols-outlined text-title-lg">
-                      {isIncome ? 'arrow_downward' : 'arrow_upward'}
+                      {isIncome ? 'arrow_upward' : 'arrow_downward'}
                     </span>
                   </span>
 
                   <div className="flex flex-col gap-xs min-w-0">
                     <span className="font-body text-title-md text-on-surface truncate">
-                      {mov.descripcion || '—'}
+                      {mov.descripcion || categoryName}
                     </span>
-                    <span className="font-body text-body-md text-on-surface-variant">
-                      {mov.tipo} · {getCategoryName(mov.categoria_id)} ·{' '}
-                      {getPaymentMethodLabel(mov.cuenta_id)} · {mov.fecha}
+                    <span className="font-body text-body-md text-on-surface-variant break-words">
+                      {isIncome ? 'Ingreso' : 'Gasto'} · {categoryName} ·{' '}
+                      {getPaymentMethodLabel(mov.cuenta_id, accounts)} ·{' '}
+                      {formatDisplayDate(mov.fecha)}
                     </span>
                   </div>
                 </div>
@@ -246,11 +290,7 @@ function MovementList({ refreshTrigger, onEdit, onDeleted }) {
                       isIncome ? 'text-primary' : 'text-error'
                     }`}
                   >
-                    {isIncome ? '+' : '-'}${' '}
-                    {Number(mov.monto).toLocaleString('es-AR', {
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 2
-                    })}
+                    {isIncome ? '+' : '-'}$ {formatAmount(mov.monto)}
                   </span>
 
                   <div className="flex items-center gap-xs">
@@ -258,7 +298,10 @@ function MovementList({ refreshTrigger, onEdit, onDeleted }) {
                       <>
                         <button
                           type="button"
-                          onClick={() => onEdit && onEdit(mov)}
+                          onClick={() => {
+                            setConfirmDeleteId(null);
+                            if (onEdit) onEdit(mov);
+                          }}
                           className="inline-flex items-center gap-xs min-h-9 px-md py-xs rounded-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-body text-label-md transition-colors duration-[120ms] ease-state-change cursor-pointer"
                         >
                           <span className="material-symbols-outlined text-title-md" aria-hidden="true">

@@ -19,10 +19,12 @@ export const findReferenceUserById = async (id) => {
   return serializeUser(user);
 };
 
-/** Busca una cuenta por ID en PostgreSQL o devuelve null si no existe / no es UUID. */
-export const findReferenceAccountById = async (id) => {
-  if (!isValidUuid(id)) return null;
-  const account = await prisma.cuenta.findUnique({ where: { id } });
+/** Busca una cuenta por ID verificando pertenencia al usuario autenticado. */
+export const findReferenceAccountById = async (id, userId) => {
+  if (!isValidUuid(id) || !isValidUuid(userId)) return null;
+  const account = await prisma.cuenta.findFirst({
+    where: { id, usuario_id: userId }
+  });
   return serializeAccount(account);
 };
 

@@ -8,10 +8,10 @@ import {
   validateMovementState
 } from '../utils/movement-validation.js';
 
-/** Lista todos los movimientos financieros con soporte de filtros opcionales. */
+/** Lista los movimientos financieros del usuario autenticado con filtros opcionales. */
 export const getAll = async (req, res) => {
   try {
-    const { tipo, usuario_id, cuenta_id, categoria_id, fecha_desde, fecha_hasta } = req.query;
+    const { tipo, cuenta_id, categoria_id, fecha_desde, fecha_hasta } = req.query;
 
     if (tipo && !MOVEMENT_TYPES.includes(tipo)) {
       return sendResponse(
@@ -23,14 +23,10 @@ export const getAll = async (req, res) => {
       );
     }
 
-    const movements = await MovementModel.findAll({
-      tipo,
-      usuario_id,
-      cuenta_id,
-      categoria_id,
-      fecha_desde,
-      fecha_hasta
-    });
+    const movements = await MovementModel.findAll(
+      { tipo, cuenta_id, categoria_id, fecha_desde, fecha_hasta },
+      req.user.id
+    );
 
     return sendResponse(res, 200, 'ok', movements);
   } catch (error) {
@@ -38,10 +34,10 @@ export const getAll = async (req, res) => {
   }
 };
 
-/** Obtiene un movimiento financiero por su ID. */
+/** Obtiene un movimiento financiero del usuario por su ID. */
 export const getById = async (req, res) => {
   try {
-    const movement = await MovementModel.findById(req.params.id);
+    const movement = await MovementModel.findById(req.params.id, req.user.id);
 
     if (!movement) {
       return sendResponse(res, 404, 'error', null, 'Movimiento no encontrado');
@@ -53,29 +49,29 @@ export const getById = async (req, res) => {
   }
 };
 
-/** Crea un nuevo movimiento financiero validando los campos obligatorios y reglas del modelo. */
+/** Crea un nuevo movimiento financiero asignando el propietario desde req.user.id. */
 export const create = async (req, res) => {
   try {
     const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body)
       ? req.body
       : {};
-    const validation = await validateMovementState(body, MovementModel);
+    const validation = await validateMovementState(body, MovementModel, req.user.id);
 
     if (validation.error) {
       return sendResponse(res, 400, 'error', null, validation.error);
     }
 
-    const created = await MovementModel.create(validation.data);
+    const created = await MovementModel.create(validation.data, req.user.id);
     return sendResponse(res, 201, 'ok', created);
   } catch (error) {
     return sendResponse(res, 500, 'error', null, 'Error interno del servidor');
   }
 };
 
-/** Actualiza parcialmente un movimiento existente mediante PATCH. */
+/** Actualiza parcialmente un movimiento existente del usuario mediante PATCH. */
 export const update = async (req, res) => {
   try {
-    const existing = await MovementModel.findById(req.params.id);
+    const existing = await MovementModel.findById(req.params.id, req.user.id);
     if (!existing) {
       return sendResponse(res, 404, 'error', null, 'Movimiento no encontrado');
     }
@@ -107,7 +103,8 @@ export const update = async (req, res) => {
 
     const validation = await validateMovementState(
       { ...existing, ...patchData },
-      MovementModel
+      MovementModel,
+      req.user.id
     );
 
     if (validation.error) {
@@ -119,17 +116,21 @@ export const update = async (req, res) => {
       updatesToPersist[field] = validation.data[field];
     }
 
-    const updated = await MovementModel.update(req.params.id, updatesToPersist);
+    const updated = await MovementModel.update(req.params.id, updatesToPersist, req.user.id);
+    if (!updated) {
+      return sendResponse(res, 404, 'error', null, 'Movimiento no encontrado');
+    }
+
     return sendResponse(res, 200, 'ok', updated);
   } catch (error) {
     return sendResponse(res, 500, 'error', null, 'Error interno del servidor');
   }
 };
 
-/** Elimina un movimiento financiero por su ID. */
+/** Elimina un movimiento financiero del usuario por su ID. */
 export const remove = async (req, res) => {
   try {
-    const deleted = await MovementModel.remove(req.params.id);
+    const deleted = await MovementModel.remove(req.params.id, req.user.id);
 
     if (!deleted) {
       return sendResponse(res, 404, 'error', null, 'Movimiento no encontrado');

@@ -1,0 +1,242 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Red Hat Display';
+      src: url('assets/fonts/red-hat-display-700.woff2') format('woff2');
+      font-weight: 400 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Commissioner';
+      src: url('assets/fonts/commissioner-400.woff2') format('woff2');
+      font-weight: 400 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Reddit Mono';
+      src: url('assets/fonts/reddit-mono-500.woff2') format('woff2');
+      font-weight: 400 700;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #f8f9ff;
+      font-family: 'Commissioner', sans-serif;
+      color: #0b1c30;
+    }
+    .bg-wash {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(960px 640px at 16% 18%, rgba(213, 227, 253, 0.72), transparent 70%),
+        radial-gradient(880px 580px at 86% 84%, rgba(255, 218, 215, 0.45), transparent 72%);
+    }
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 96px 128px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top-block {
+      max-width: 1280px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      align-self: flex-start;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      background: #e5eeff;
+      color: #233144;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .eyebrow-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #b22a2c;
+    }
+    .hero-title {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: 80px;
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: #0b1c30;
+    }
+    .hero-title .accent {
+      color: #006037;
+    }
+    .hero-sub {
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1.42;
+      color: #3f4941;
+      max-width: 1120px;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      width: 100%;
+    }
+    .problem-card {
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1.5px solid rgba(190, 201, 190, 0.55);
+      padding: 38px 36px;
+      box-shadow: 0 20px 50px rgba(11, 28, 48, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .card-badge {
+      align-self: flex-start;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .badge-in {
+      background: #e8f4e8;
+      color: #00391e;
+    }
+    .badge-out {
+      background: #ffdad7;
+      color: #900d18;
+    }
+    .badge-warn {
+      background: #ffdbca;
+      color: #6e3000;
+    }
+    .card-title {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #0b1c30;
+    }
+    .card-desc {
+      font-size: 29px;
+      line-height: 1.42;
+      color: #3f4941;
+    }
+    .card-meta {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid #eff4ff;
+      font-family: 'Reddit Mono', monospace;
+      font-size: 28px;
+      font-weight: 500;
+      color: #233144;
+    }
+  </style>
+
+  <div id="root" data-composition-id="problema" data-width="1920" data-height="1080">
+    <div class="bg-wash" data-layout-ignore></div>
+
+    <div class="stage clip" id="problema-stage" data-start="0" data-duration="10">
+      <div class="top-block">
+        <div class="eyebrow" id="p-eyebrow">
+          <span class="eyebrow-dot" data-layout-ignore></span>
+          <span>Finanzas dispersas en el día a día</span>
+        </div>
+        <h1 class="hero-title" id="p-title">
+          ¿Sabés cuánto dinero tenés <span class="accent">realmente disponible</span>?
+        </h1>
+        <p class="hero-sub" id="p-sub">
+          Miguel cobra por distintos medios, anota gastos sueltos y pierde la referencia de su saldo real.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="problem-card" id="p-card-1">
+          <span class="card-badge badge-in">Ingresos variados</span>
+          <h2 class="card-title">Múltiples fuentes y fechas</h2>
+          <p class="card-desc">Sueldo, trabajos puntuales y cobros en distintos días del mes.</p>
+          <div class="card-meta">Banco · Billetera · Efectivo</div>
+        </div>
+
+        <div class="problem-card" id="p-card-2">
+          <span class="card-badge badge-out">Gastos cotidianos</span>
+          <h2 class="card-title">Pagos difíciles de seguir</h2>
+          <p class="card-desc">Compras diarias y servicios repartidos sin un registro unificado.</p>
+          <div class="card-meta">Débito · Transferencia · Efectivo</div>
+        </div>
+
+        <div class="problem-card" id="p-card-3">
+          <span class="card-badge badge-warn">Falta de visibilidad</span>
+          <h2 class="card-title">Saldo real incierto</h2>
+          <p class="card-desc">Sin consolidar movimientos ni cuentas, decidir se vuelve adivinar.</p>
+          <div class="card-meta">¿Cuánto queda disponible hoy?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Frame 0 already shows eyebrow & clean slate so first frame is never empty
+    tl.fromTo(
+      "#p-eyebrow",
+      { opacity: 0.9, y: 8 },
+      { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+      0
+    )
+      .fromTo(
+        "#p-title",
+        { opacity: 0.35, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.75, ease: "power4.out" },
+        0.15
+      )
+      .fromTo(
+        "#p-sub",
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" },
+        0.75
+      )
+      .fromTo(
+        "#p-card-1",
+        { opacity: 0, y: 42 },
+        { opacity: 1, y: 0, duration: 0.7, ease: "power4.out" },
+        1.5
+      )
+      .fromTo(
+        "#p-card-2",
+        { opacity: 0, y: 42 },
+        { opacity: 1, y: 0, duration: 0.7, ease: "power4.out" },
+        2.1
+      )
+      .fromTo(
+        "#p-card-3",
+        { opacity: 0, y: 42 },
+        { opacity: 1, y: 0, duration: 0.7, ease: "power4.out" },
+        2.7
+      )
+      // Subtle sequential highlight focus across the 3 problem cards to prevent static hold
+      .to("#p-card-1", { borderColor: "#006037", y: -6, duration: 0.45, ease: "power2.out" }, 4.2)
+      .to("#p-card-1", { borderColor: "rgba(190, 201, 190, 0.55)", y: 0, duration: 0.4, ease: "power2.inOut" }, 5.4)
+      .to("#p-card-2", { borderColor: "#b22a2c", y: -6, duration: 0.45, ease: "power2.out" }, 5.5)
+      .to("#p-card-2", { borderColor: "rgba(190, 201, 190, 0.55)", y: 0, duration: 0.4, ease: "power2.inOut" }, 6.7)
+      .to("#p-card-3", { borderColor: "#9b4500", y: -8, duration: 0.5, ease: "power2.out" }, 6.8)
+      // Clean exit
+      .to("#problema-stage", { opacity: 0, y: -24, duration: 0.5, ease: "power3.in" }, 9.4);
+
+    window.__timelines["problema"] = tl;
+  </script>
+</template>

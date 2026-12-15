@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
+import RequireAuth from './components/RequireAuth.jsx';
+import LoginPage from './pages/LoginPage.jsx';
 import MovementForm from './components/MovementForm.jsx';
 import MovementList from './components/MovementList.jsx';
 import AccountForm from './components/AccountForm.jsx';
@@ -116,8 +118,10 @@ function App() {
 
   return (
     <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<Navigate to="/movimientos" replace />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route element={<RequireAuth />}>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Navigate to="/movimientos" replace />} />
         <Route
           path="/movimientos"
           element={
@@ -189,6 +193,7 @@ function App() {
           }
         />
         <Route path="*" element={<Navigate to="/movimientos" replace />} />
+        </Route>
       </Route>
     </Routes>
   );

@@ -1,0 +1,228 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Red Hat Display';
+      src: url('assets/fonts/red-hat-display-700.woff2') format('woff2');
+      font-weight: 400 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Commissioner';
+      src: url('assets/fonts/commissioner-400.woff2') format('woff2');
+      font-weight: 400 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Reddit Mono';
+      src: url('assets/fonts/reddit-mono-500.woff2') format('woff2');
+      font-weight: 400 700;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #f8f9ff;
+      font-family: 'Commissioner', sans-serif;
+      color: #0b1c30;
+    }
+    .bg-accent {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(900px 700px at 78% 50%, rgba(232, 244, 232, 0.72), transparent 72%);
+    }
+    .layout {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 84px 104px;
+      display: grid;
+      grid-template-columns: 620px 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .copy-col {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .chapter-tag {
+      align-self: flex-start;
+      padding: 10px 22px;
+      border-radius: 9999px;
+      background: #e8f4e8;
+      color: #00391e;
+      font-size: 29px;
+      font-weight: 600;
+    }
+    .scene-title {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #0b1c30;
+    }
+    .scene-title .em {
+      color: #006037;
+    }
+    .feature-box {
+      background: #ffffff;
+      border: 1.5px solid rgba(190, 201, 190, 0.55);
+      border-radius: 18px;
+      padding: 28px 32px;
+      box-shadow: 0 14px 36px rgba(11, 28, 48, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .feature-heading {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #006037;
+    }
+    .feature-text {
+      font-size: 29px;
+      line-height: 1.4;
+      color: #3f4941;
+    }
+    .device-frame {
+      background: #ffffff;
+      border-radius: 22px;
+      border: 1.5px solid rgba(190, 201, 190, 0.65);
+      box-shadow: 0 32px 72px rgba(11, 28, 48, 0.14);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+    }
+    .device-topbar {
+      height: 52px;
+      background: #eff4ff;
+      border-bottom: 1px solid rgba(190, 201, 190, 0.55);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dots {
+      display: flex;
+      gap: 10px;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #bec9be;
+    }
+    .dot-green {
+      background: #1b7a4b;
+    }
+    .url-bar {
+      font-family: 'Reddit Mono', monospace;
+      font-size: 28px;
+      color: #233144;
+    }
+    .screen-viewport {
+      position: relative;
+      width: 100%;
+      height: 675px;
+      overflow: hidden;
+      background: #f8f9ff;
+    }
+    .screen-zoom-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+    }
+    .screen-zoom-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="demo-acceso" data-width="1920" data-height="1080">
+    <div class="bg-accent" data-layout-ignore></div>
+
+    <div class="layout clip" id="acceso-stage" data-start="0" data-duration="5">
+      <div class="copy-col">
+        <div class="chapter-tag" id="a-tag">Demostración · Acceso</div>
+        <h1 class="scene-title" id="a-title">
+          Tu información financiera, <span class="em">en un solo lugar.</span>
+        </h1>
+        <div class="feature-box" id="a-box">
+          <div class="feature-heading">Sesión protegida con Supabase Auth</div>
+          <p class="feature-text">Inicio de sesión, registro y rutas privadas aisladas por usuario.</p>
+        </div>
+      </div>
+
+      <div class="device-frame" id="a-frame">
+        <div class="device-topbar">
+          <div class="dots" data-layout-ignore>
+            <span class="dot dot-green"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="url-bar">FinanZen · /login</div>
+        </div>
+        <div class="screen-viewport">
+          <div class="screen-zoom-wrap" id="a-img-wrap" data-layout-allow-overflow>
+            <img src="assets/login.png" alt="Pantalla de acceso de FinanZen" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#a-tag",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+      0
+    )
+      .fromTo(
+        "#a-title",
+        { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power4.out" },
+        0.15
+      )
+      .fromTo(
+        "#a-frame",
+        { opacity: 0, x: 48, scale: 0.96 },
+        { opacity: 1, x: 0, scale: 1, duration: 0.75, ease: "power4.out" },
+        0.2
+      )
+      .fromTo(
+        "#a-box",
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+        0.85
+      )
+      .fromTo(
+        "#a-img-wrap",
+        { scale: 1.42 },
+        { scale: 1.62, duration: 3.4, ease: "power1.inOut" },
+        0.8
+      )
+      .to(
+        "#acceso-stage",
+        { opacity: 0, y: -18, duration: 0.45, ease: "power3.in" },
+        4.5
+      );
+
+    window.__timelines["demo-acceso"] = tl;
+  </script>
+</template>

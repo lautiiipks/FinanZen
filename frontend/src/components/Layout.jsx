@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
 
 const NAV_ITEMS = [
   { to: '/movimientos', label: 'Movimientos', icon: 'receipt_long' },
@@ -8,6 +10,18 @@ const NAV_ITEMS = [
 
 /** Shell de navegación principal basado en el sistema de diseño Stitch de FinanZen. */
 function Layout() {
+  const { user, signOut } = useAuth();
+  const [signingOut, setSigningOut] = useState(false);
+
+  const handleSignOut = async () => {
+    setSigningOut(true);
+    try {
+      await signOut();
+    } finally {
+      setSigningOut(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-surface text-on-surface font-body flex flex-col md:flex-row">
       {/* Desktop Sidebar */}
@@ -61,29 +75,74 @@ function Layout() {
         </div>
       </aside>
 
-      {/* Mobile Header */}
-      <header className="md:hidden bg-surface-container-lowest border-b border-outline-variant px-lg py-md flex items-center justify-between sticky top-0 z-20">
-        <NavLink to="/movimientos" className="flex items-center gap-sm">
-          <span
-            className="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0"
-            aria-hidden="true"
-          >
-            <span className="material-symbols-outlined text-title-md">
-              account_balance_wallet
+      {/* Content Column (Desktop Header + Mobile Header + Main) */}
+      <div className="flex-1 flex flex-col min-w-0">
+        {/* Desktop Header */}
+        <header className="hidden md:flex items-center justify-end gap-md bg-surface-container-lowest border-b border-outline-variant px-2xl py-md sticky top-0 z-20">
+          {user?.email && (
+            <span className="inline-flex items-center gap-xs font-body text-label-md text-on-surface-variant">
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                person
+              </span>
+              <span>{user.email}</span>
             </span>
-          </span>
-          <span className="font-headline text-title-lg text-on-surface">
-            FinanZen
-          </span>
-        </NavLink>
-      </header>
+          )}
+          <button
+            type="button"
+            disabled={signingOut}
+            onClick={handleSignOut}
+            className="inline-flex items-center gap-xs min-h-9 px-md py-xs rounded-md bg-surface-container-low text-on-surface-variant hover:bg-error-container hover:text-on-error-container disabled:opacity-60 font-body text-label-md transition-colors duration-[120ms] ease-state-change cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              logout
+            </span>
+            <span>{signingOut ? 'Saliendo...' : 'Salir'}</span>
+          </button>
+        </header>
 
-      {/* Main Content */}
-      <main className="flex-1 px-lg py-xl md:p-2xl pb-28 md:pb-2xl">
-        <div className="max-w-4xl mx-auto flex flex-col gap-xl">
-          <Outlet />
-        </div>
-      </main>
+        {/* Mobile Header */}
+        <header className="md:hidden bg-surface-container-lowest border-b border-outline-variant px-lg py-md flex items-center justify-between gap-sm sticky top-0 z-20">
+          <NavLink to="/movimientos" className="flex items-center gap-sm shrink-0">
+            <span
+              className="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
+              <span className="material-symbols-outlined text-title-md">
+                account_balance_wallet
+              </span>
+            </span>
+            <span className="font-headline text-title-lg text-on-surface">
+              FinanZen
+            </span>
+          </NavLink>
+
+          <div className="flex items-center gap-sm min-w-0">
+            {user?.email && (
+              <span className="font-body text-label-sm text-on-surface-variant truncate max-w-[140px]">
+                {user.email}
+              </span>
+            )}
+            <button
+              type="button"
+              disabled={signingOut}
+              onClick={handleSignOut}
+              className="inline-flex items-center gap-xs min-h-9 px-md py-xs rounded-md bg-surface-container-low text-on-surface-variant hover:bg-error-container hover:text-on-error-container disabled:opacity-60 font-body text-label-md transition-colors duration-[120ms] ease-state-change cursor-pointer shrink-0"
+            >
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                logout
+              </span>
+              <span>{signingOut ? 'Saliendo...' : 'Salir'}</span>
+            </button>
+          </div>
+        </header>
+
+        {/* Main Content */}
+        <main className="flex-1 px-lg py-xl md:p-2xl pb-28 md:pb-2xl">
+          <div className="max-w-4xl mx-auto flex flex-col gap-xl">
+            <Outlet />
+          </div>
+        </main>
+      </div>
 
       {/* Mobile Bottom Navigation */}
       <nav

@@ -9,7 +9,6 @@ import {
   ACCOUNT_TYPES,
   CATEGORY_TYPES,
   MOVEMENT_TYPES,
-  SEED_USER_ID,
   findReferenceAccountById,
   findReferenceCategoryById,
   findReferenceUserById
@@ -17,11 +16,16 @@ import {
 
 export { ACCOUNT_TYPES, CATEGORY_TYPES, MOVEMENT_TYPES };
 
-/** Construye el filtro Prisma `where` para movimientos; devuelve null si un filtro UUID o fecha es inválido. */
-export const buildMovementWhere = (filters = {}) => {
-  const where = {};
+/** Construye el filtro Prisma `where` para movimientos del usuario autenticado. */
+export const buildMovementWhere = (filters = {}, userId) => {
+  if (!isValidUuid(userId)) return null;
 
-  for (const field of ['usuario_id', 'cuenta_id', 'categoria_id']) {
+  const where = {
+    usuario_id: userId,
+    cuenta: { usuario_id: userId }
+  };
+
+  for (const field of ['cuenta_id', 'categoria_id']) {
     if (filters[field]) {
       if (!isValidUuid(filters[field])) return null;
       where[field] = filters[field];
@@ -51,11 +55,11 @@ export const buildMovementWhere = (filters = {}) => {
   return where;
 };
 
-/** Construye los campos válidos para actualizar un movimiento en Prisma. */
+/** Construye los campos editables para actualizar un movimiento en Prisma (sin permitir cambiar propietario). */
 export const buildMovementUpdateData = (updates) => {
   const data = {};
 
-  for (const field of ['usuario_id', 'cuenta_id', 'categoria_id', 'tipo', 'descripcion']) {
+  for (const field of ['cuenta_id', 'categoria_id', 'tipo', 'descripcion']) {
     if (Object.hasOwn(updates, field)) {
       data[field] = updates[field];
     }
@@ -76,15 +80,15 @@ export const MovementModel = {
   /** Busca un usuario por ID para validar integridad referencial. */
   findUserById: findReferenceUserById,
 
-  /** Busca una cuenta por ID para validar medio de pago y pertenencia. */
+  /** Busca una cuenta por ID verificando pertenencia al usuario. */
   findAccountById: findReferenceAccountById,
 
   /** Busca una categoría por ID para validar su tipo ('ingreso' | 'gasto'). */
   findCategoryById: findReferenceCategoryById,
 
-  /** Lista todos los movimientos en PostgreSQL aplicando filtros opcionales. */
-  async findAll(filters = {}) {
-    const where = buildMovementWhere(filters);
+  /** Lista todos los movimientos del usuario autenticado aplicando filtros opcionales. */
+  async findAll(filters = {}, userId) {
+    const where = buildMovementWhere(filters, userId);
     if (!where) return [];
 
     const rows = await prisma.movimiento.findMany({
@@ -95,19 +99,30 @@ export const MovementModel = {
     return rows.map(serializeMovement);
   },
 
-  /** Obtiene un movimiento por su UUID o null si no existe / no es UUID válido. */
-  async findById(id) {
-    if (!isValidUuid(id)) return null;
+  /** Obtiene un movimiento del usuario por su UUID o null si no existe / pertenece a otro usuario. */
+  async findById(id, userId) {
+    if (!isValidUuid(id) || !isValidUuid(userId)) return null;
 
-    const movement = await prisma.movimiento.findUnique({ where: { id } });
+    const movement = await prisma.movimiento.findFirst({
+      where: {
+        id,
+        usuario_id: userId,
+        cuenta: { usuario_id: userId }
+      }
+    });
     return serializeMovement(movement);
   },
 
-  /** Inserta un nuevo movimiento en PostgreSQL. */
-  async create(data) {
+  /** Inserta un nuevo movimiento en PostgreSQL asignando el propietario desde userId. */
+  async create(data, userId) {
+    if (!isValidUuid(userId)) return null;
+
+    const account = await findReferenceAccountById(data.cuenta_id, userId);
+    if (!account) return null;
+
     const created = await prisma.movimiento.create({
       data: {
-        usuario_id: data.usuario_id ?? SEED_USER_ID,
+        usuario_id: userId,
         cuenta_id: data.cuenta_id,
         categoria_id: data.categoria_id,
         tipo: data.tipo,
@@ -120,9 +135,19 @@ export const MovementModel = {
     return serializeMovement(created);
   },
 
-  /** Actualiza parcialmente un movimiento existente por ID o devuelve null si no existe. */
-  async update(id, updates) {
-    if (!isValidUuid(id)) return null;
+  /** Actualiza parcialmente un movimiento del usuario por ID o devuelve null si no existe / es ajeno. */
+  async update(id, updates, userId) {
+    if (!isValidUuid(id) || !isValidUuid(userId)) return null;
+
+    const existing = await prisma.movimiento.findFirst({
+      where: {
+        id,
+        usuario_id: userId,
+        cuenta: { usuario_id: userId }
+      },
+      select: { id: true }
+    });
+    if (!existing) return null;
 
     try {
       const updated = await prisma.movimiento.update({
@@ -137,9 +162,19 @@ export const MovementModel = {
     }
   },
 
-  /** Elimina un movimiento por ID y devuelve el registro eliminado o null. */
-  async remove(id) {
-    if (!isValidUuid(id)) return null;
+  /** Elimina un movimiento del usuario por ID y devuelve el registro eliminado o null. */
+  async remove(id, userId) {
+    if (!isValidUuid(id) || !isValidUuid(userId)) return null;
+
+    const existing = await prisma.movimiento.findFirst({
+      where: {
+        id,
+        usuario_id: userId,
+        cuenta: { usuario_id: userId }
+      },
+      select: { id: true }
+    });
+    if (!existing) return null;
 
     try {
       const deleted = await prisma.movimiento.delete({ where: { id } });

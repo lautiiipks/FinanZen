@@ -1,0 +1,224 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Red Hat Display';
+      src: url('assets/fonts/red-hat-display-700.woff2') format('woff2');
+      font-weight: 400 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Commissioner';
+      src: url('assets/fonts/commissioner-400.woff2') format('woff2');
+      font-weight: 400 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Reddit Mono';
+      src: url('assets/fonts/reddit-mono-500.woff2') format('woff2');
+      font-weight: 400 700;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #00391e;
+      font-family: 'Commissioner', sans-serif;
+      color: #ffffff;
+    }
+    .emerald-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(1080px 720px at 80% 20%, rgba(27, 122, 75, 0.68), transparent 70%),
+        linear-gradient(145deg, #00391e 0%, #006037 58%, #0b1c30 100%);
+    }
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 100px 136px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .brand-mark {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      background: #ffffff;
+      color: #006037;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    }
+    .brand-name {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+    .solution-hero {
+      max-width: 1420px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+    .solution-pill {
+      align-self: flex-start;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      background: rgba(232, 244, 232, 0.16);
+      border: 1.5px solid rgba(232, 244, 232, 0.35);
+      color: #e8f4e8;
+      font-size: 30px;
+      font-weight: 600;
+    }
+    .solution-title {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: 82px;
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+    .solution-title .soft {
+      color: #b7ebc8;
+    }
+    .pillars-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+    .pillar-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 20px;
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .pillar-num {
+      font-family: 'Reddit Mono', monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #b7ebc8;
+    }
+    .pillar-title {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .pillar-desc {
+      font-size: 30px;
+      line-height: 1.4;
+      color: #e8f4e8;
+    }
+  </style>
+
+  <div id="root" data-composition-id="solucion" data-width="1920" data-height="1080">
+    <div class="emerald-bg" data-layout-ignore></div>
+
+    <div class="stage clip" id="solucion-stage" data-start="0" data-duration="8">
+      <div class="brand-row" id="s-brand">
+        <div class="brand-mark">FZ</div>
+        <div class="brand-name">FinanZen</div>
+      </div>
+
+      <div class="solution-hero">
+        <div class="solution-pill" id="s-pill">Gestión financiera personal</div>
+        <h1 class="solution-title" id="s-title">
+          Organizá tus ingresos y gastos.<br />
+          <span class="soft">Tené claridad sobre tu dinero.</span>
+        </h1>
+      </div>
+
+      <div class="pillars-row">
+        <div class="pillar-card" id="s-pillar-1">
+          <div class="pillar-num">01 · MOVIMIENTOS</div>
+          <h2 class="pillar-title">Registro ágil y ordenado</h2>
+          <p class="pillar-desc">Ingresos y gastos centralizados con filtros, edición y control inmediato.</p>
+        </div>
+        <div class="pillar-card" id="s-pillar-2">
+          <div class="pillar-num">02 · CUENTAS Y MEDIOS DE PAGO</div>
+          <h2 class="pillar-title">Disponibilidad real por cuenta</h2>
+          <p class="pillar-desc">Efectivo, cuentas bancarias y billeteras virtuales con saldo consolidado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#solucion-stage",
+      { opacity: 0.25 },
+      { opacity: 1, duration: 0.35, ease: "power2.out" },
+      0
+    )
+      .fromTo(
+        "#s-brand",
+        { opacity: 0, x: -24 },
+        { opacity: 1, x: 0, duration: 0.6, ease: "power4.out" },
+        0.15
+      )
+      .fromTo(
+        "#s-pill",
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" },
+        0.55
+      )
+      .fromTo(
+        "#s-title",
+        { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "power4.out" },
+        0.85
+      )
+      .fromTo(
+        "#s-pillar-1",
+        { opacity: 0, y: 32 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power4.out" },
+        1.75
+      )
+      .fromTo(
+        "#s-pillar-2",
+        { opacity: 0, y: 32 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power4.out" },
+        2.25
+      )
+      .to(
+        "#s-pillar-1",
+        { backgroundColor: "rgba(255, 255, 255, 0.17)", duration: 0.45, ease: "power2.out" },
+        4.1
+      )
+      .to(
+        "#s-pillar-2",
+        { backgroundColor: "rgba(255, 255, 255, 0.17)", duration: 0.45, ease: "power2.out" },
+        5.1
+      )
+      .to(
+        "#solucion-stage",
+        { opacity: 0, y: -20, duration: 0.45, ease: "power3.in" },
+        7.45
+      );
+
+    window.__timelines["solucion"] = tl;
+  </script>
+</template>

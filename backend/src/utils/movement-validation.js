@@ -4,7 +4,6 @@ import {
 } from '../models/mock-references.js';
 
 export const REQUIRED_MOVEMENT_FIELDS = [
-  'usuario_id',
   'cuenta_id',
   'categoria_id',
   'tipo',
@@ -13,7 +12,6 @@ export const REQUIRED_MOVEMENT_FIELDS = [
 ];
 
 export const UPDATABLE_MOVEMENT_FIELDS = [
-  'usuario_id',
   'cuenta_id',
   'categoria_id',
   'tipo',
@@ -69,10 +67,10 @@ export const sendResponse = (res, statusCode, status, data, message) => {
 };
 
 /**
- * Valida campos obligatorios, enums, reglas de negocio y referencias de un movimiento
+ * Valida campos obligatorios, enums, reglas de negocio y pertenencia al usuario autenticado
  * (usado en create y sobre el estado resultante de PATCH).
  */
-export const validateMovementState = async (movement, model) => {
+export const validateMovementState = async (movement, model, userId) => {
   const missing = REQUIRED_MOVEMENT_FIELDS.filter((field) => isMissingValue(movement[field]));
   if (missing.length > 0) {
     return {
@@ -110,13 +108,13 @@ export const validateMovementState = async (movement, model) => {
   }
 
   const [user, account, category] = await Promise.all([
-    model.findUserById(movement.usuario_id),
-    model.findAccountById(movement.cuenta_id),
+    model.findUserById(userId),
+    model.findAccountById(movement.cuenta_id, userId),
     model.findCategoryById(movement.categoria_id)
   ]);
 
   if (!user) {
-    return { error: 'El usuario especificado no existe' };
+    return { error: 'El usuario autenticado no existe' };
   }
 
   if (!account || !account.activa) {
@@ -127,10 +125,6 @@ export const validateMovementState = async (movement, model) => {
     return {
       error: `El medio de pago de la cuenta debe ser: ${ACCOUNT_TYPES.join(', ')}`
     };
-  }
-
-  if (account.usuario_id !== movement.usuario_id) {
-    return { error: 'La cuenta no pertenece al usuario especificado' };
   }
 
   if (!category || !category.activa) {
@@ -145,7 +139,6 @@ export const validateMovementState = async (movement, model) => {
 
   return {
     data: {
-      usuario_id: movement.usuario_id,
       cuenta_id: movement.cuenta_id,
       categoria_id: movement.categoria_id,
       tipo: movement.tipo,

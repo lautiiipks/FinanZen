@@ -1,0 +1,4 @@
+*.mp4
+video/renders/
+video/.hyperframes/
+node_modules/

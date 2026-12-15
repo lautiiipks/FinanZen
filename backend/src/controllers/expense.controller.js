@@ -13,7 +13,6 @@ import {
 /** Valida los parámetros de consulta para listar gastos según los enums y fechas del modelo. */
 const validateExpenseFilters = (query) => {
   const {
-    usuario_id,
     cuenta_id,
     categoria_id,
     tipo,
@@ -60,7 +59,6 @@ const validateExpenseFilters = (query) => {
 
   return {
     filters: {
-      usuario_id,
       cuenta_id,
       categoria_id,
       tipo_cuenta,
@@ -72,7 +70,7 @@ const validateExpenseFilters = (query) => {
   };
 };
 
-/** Lista los gastos filtrando por usuario, cuenta, medio de pago, categoría y rango de fechas. */
+/** Lista los gastos del usuario autenticado filtrando por cuenta, medio de pago, categoría y fecha. */
 export const getAll = async (req, res) => {
   try {
     const validation = validateExpenseFilters(req.query);
@@ -80,17 +78,17 @@ export const getAll = async (req, res) => {
       return sendResponse(res, 400, 'error', null, validation.error);
     }
 
-    const expenses = await ExpenseModel.findAll(validation.filters);
+    const expenses = await ExpenseModel.findAll(validation.filters, req.user.id);
     return sendResponse(res, 200, 'ok', expenses);
   } catch (error) {
     return sendResponse(res, 500, 'error', null, 'Error interno del servidor');
   }
 };
 
-/** Obtiene un gasto por su ID. */
+/** Obtiene un gasto del usuario por su ID. */
 export const getById = async (req, res) => {
   try {
-    const expense = await ExpenseModel.findById(req.params.id);
+    const expense = await ExpenseModel.findById(req.params.id, req.user.id);
 
     if (!expense) {
       return sendResponse(res, 404, 'error', null, 'Gasto no encontrado');
@@ -102,7 +100,7 @@ export const getById = async (req, res) => {
   }
 };
 
-/** Crea un nuevo gasto validando campos obligatorios, medio de pago de la cuenta y categoría de gasto. */
+/** Crea un nuevo gasto para el usuario autenticado validando cuenta y categoría de gasto. */
 export const create = async (req, res) => {
   try {
     const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body)
@@ -121,24 +119,25 @@ export const create = async (req, res) => {
 
     const validation = await validateMovementState(
       { ...body, tipo: EXPENSE_TYPE },
-      ExpenseModel
+      ExpenseModel,
+      req.user.id
     );
 
     if (validation.error) {
       return sendResponse(res, 400, 'error', null, validation.error);
     }
 
-    const created = await ExpenseModel.create(validation.data);
+    const created = await ExpenseModel.create(validation.data, req.user.id);
     return sendResponse(res, 201, 'ok', created);
   } catch (error) {
     return sendResponse(res, 500, 'error', null, 'Error interno del servidor');
   }
 };
 
-/** Actualiza parcialmente un gasto existente mediante PATCH. */
+/** Actualiza parcialmente un gasto existente del usuario mediante PATCH. */
 export const update = async (req, res) => {
   try {
-    const existing = await ExpenseModel.findById(req.params.id);
+    const existing = await ExpenseModel.findById(req.params.id, req.user.id);
     if (!existing) {
       return sendResponse(res, 404, 'error', null, 'Gasto no encontrado');
     }
@@ -180,7 +179,8 @@ export const update = async (req, res) => {
 
     const validation = await validateMovementState(
       { ...existing, ...patchData, tipo: EXPENSE_TYPE },
-      ExpenseModel
+      ExpenseModel,
+      req.user.id
     );
 
     if (validation.error) {
@@ -192,17 +192,21 @@ export const update = async (req, res) => {
       updatesToPersist[field] = validation.data[field];
     }
 
-    const updated = await ExpenseModel.update(req.params.id, updatesToPersist);
+    const updated = await ExpenseModel.update(req.params.id, updatesToPersist, req.user.id);
+    if (!updated) {
+      return sendResponse(res, 404, 'error', null, 'Gasto no encontrado');
+    }
+
     return sendResponse(res, 200, 'ok', updated);
   } catch (error) {
     return sendResponse(res, 500, 'error', null, 'Error interno del servidor');
   }
 };
 
-/** Elimina un gasto por su ID. */
+/** Elimina un gasto del usuario por su ID. */
 export const remove = async (req, res) => {
   try {
-    const deleted = await ExpenseModel.remove(req.params.id);
+    const deleted = await ExpenseModel.remove(req.params.id, req.user.id);
 
     if (!deleted) {
       return sendResponse(res, 404, 'error', null, 'Gasto no encontrado');

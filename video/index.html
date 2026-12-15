@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>FinanZen — Presentación</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: 'Red Hat Display';
+        src: url('assets/fonts/red-hat-display-700.woff2') format('woff2');
+        font-weight: 400 800;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Commissioner';
+        src: url('assets/fonts/commissioner-400.woff2') format('woff2');
+        font-weight: 400 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Reddit Mono';
+        src: url('assets/fonts/reddit-mono-500.woff2') format('woff2');
+        font-weight: 400 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      :root {
+        --fz-primary: #006037;
+        --fz-primary-container: #1b7a4b;
+        --fz-primary-soft: #e8f4e8;
+        --fz-on-primary-soft: #00391e;
+        --fz-secondary: #515f74;
+        --fz-secondary-soft: #d5e3fd;
+        --fz-on-secondary-soft: #233144;
+        --fz-error: #b22a2c;
+        --fz-error-soft: #ffdad7;
+        --fz-on-error-soft: #900d18;
+        --fz-warning: #9b4500;
+        --fz-warning-soft: #ffdbca;
+        --fz-surface: #f8f9ff;
+        --fz-surface-low: #eff4ff;
+        --fz-surface-card: #ffffff;
+        --fz-ink: #0b1c30;
+        --fz-ink-muted: #3f4941;
+        --fz-outline: #bec9be;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--fz-surface);
+        font-family: 'Commissioner', sans-serif;
+        color: var(--fz-ink);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--fz-surface);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="75"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <div
+        id="problema"
+        data-composition-id="problema"
+        data-composition-src="compositions/01-problema.html"
+        data-start="0"
+        data-duration="10"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="solucion"
+        data-composition-id="solucion"
+        data-composition-src="compositions/02-solucion.html"
+        data-start="10"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="demo-acceso"
+        data-composition-id="demo-acceso"
+        data-composition-src="compositions/03-demo-acceso.html"
+        data-start="18"
+        data-duration="5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="demo-movimientos"
+        data-composition-id="demo-movimientos"
+        data-composition-src="compositions/04-demo-movimientos.html"
+        data-start="23"
+        data-duration="18"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="demo-cuentas"
+        data-composition-id="demo-cuentas"
+        data-composition-src="compositions/05-demo-cuentas.html"
+        data-start="41"
+        data-duration="15"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="arquitectura"
+        data-composition-id="arquitectura"
+        data-composition-src="compositions/06-arquitectura.html"
+        data-start="56"
+        data-duration="10"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="cierre"
+        data-composition-id="cierre"
+        data-composition-src="compositions/07-cierre.html"
+        data-start="66"
+        data-duration="9"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

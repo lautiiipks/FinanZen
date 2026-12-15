@@ -5,7 +5,6 @@ import {
   ACCOUNTS,
   CATEGORIES,
   MOVEMENT_TYPES,
-  SEED_USER_ID,
   getTodayIsoDate
 } from '../constants/catalogs.js';
 
@@ -131,10 +130,7 @@ function MovementForm({ editingMovement, onCreated, onCancelEdit }) {
         resetForm();
         if (onCreated) onCreated('update');
       } else {
-        await create({
-          usuario_id: SEED_USER_ID,
-          ...payload
-        });
+        await create(payload);
         resetForm();
         if (onCreated) onCreated('create');
       }

@@ -9,7 +9,6 @@ import {
   ACCOUNT_TYPES,
   CATEGORY_TYPES,
   MOVEMENT_TYPES,
-  SEED_USER_ID,
   findReferenceAccountById,
   findReferenceCategoryById,
   findReferenceUserById
@@ -23,20 +22,23 @@ export const ExpenseModel = {
   /** Busca un usuario por ID para validar integridad referencial. */
   findUserById: findReferenceUserById,
 
-  /** Busca una cuenta por ID para validar medio de pago y pertenencia. */
+  /** Busca una cuenta por ID verificando pertenencia al usuario. */
   findAccountById: findReferenceAccountById,
 
   /** Busca una categoría por ID para validar que corresponda a 'gasto'. */
   findCategoryById: findReferenceCategoryById,
 
-  /** Lista todos los gastos en PostgreSQL aplicando filtros por usuario, cuenta, medio de pago, categoría y fecha. */
-  async findAll(filters = {}) {
-    const where = buildMovementWhere({ ...filters, tipo: EXPENSE_TYPE });
+  /** Lista todos los gastos del usuario aplicando filtros por cuenta, medio de pago, categoría y fecha. */
+  async findAll(filters = {}, userId) {
+    const where = buildMovementWhere({ ...filters, tipo: EXPENSE_TYPE }, userId);
     if (!where) return [];
 
     const paymentMethod = filters.tipo_cuenta ?? filters.medio_pago;
     if (paymentMethod) {
-      where.cuenta = { tipo: paymentMethod };
+      where.cuenta = {
+        ...where.cuenta,
+        tipo: paymentMethod
+      };
     }
 
     const rows = await prisma.movimiento.findMany({
@@ -47,21 +49,31 @@ export const ExpenseModel = {
     return rows.map(serializeMovement);
   },
 
-  /** Obtiene un gasto por su UUID o null si no existe / no es UUID válido. */
-  async findById(id) {
-    if (!isValidUuid(id)) return null;
+  /** Obtiene un gasto del usuario por su UUID o null si no existe / es ajeno. */
+  async findById(id, userId) {
+    if (!isValidUuid(id) || !isValidUuid(userId)) return null;
 
     const expense = await prisma.movimiento.findFirst({
-      where: { id, tipo: EXPENSE_TYPE }
+      where: {
+        id,
+        tipo: EXPENSE_TYPE,
+        usuario_id: userId,
+        cuenta: { usuario_id: userId }
+      }
     });
     return serializeMovement(expense);
   },
 
-  /** Inserta un nuevo gasto en PostgreSQL con tipo fijo 'gasto'. */
-  async create(data) {
+  /** Inserta un nuevo gasto en PostgreSQL con tipo fijo 'gasto' y propietario desde userId. */
+  async create(data, userId) {
+    if (!isValidUuid(userId)) return null;
+
+    const account = await findReferenceAccountById(data.cuenta_id, userId);
+    if (!account) return null;
+
     const created = await prisma.movimiento.create({
       data: {
-        usuario_id: data.usuario_id ?? SEED_USER_ID,
+        usuario_id: userId,
         cuenta_id: data.cuenta_id,
         categoria_id: data.categoria_id,
         tipo: EXPENSE_TYPE,
@@ -74,12 +86,17 @@ export const ExpenseModel = {
     return serializeMovement(created);
   },
 
-  /** Actualiza parcialmente un gasto existente por ID o devuelve null si no existe. */
-  async update(id, updates) {
-    if (!isValidUuid(id)) return null;
+  /** Actualiza parcialmente un gasto del usuario por ID o devuelve null si no existe / es ajeno. */
+  async update(id, updates, userId) {
+    if (!isValidUuid(id) || !isValidUuid(userId)) return null;
 
     const existing = await prisma.movimiento.findFirst({
-      where: { id, tipo: EXPENSE_TYPE },
+      where: {
+        id,
+        tipo: EXPENSE_TYPE,
+        usuario_id: userId,
+        cuenta: { usuario_id: userId }
+      },
       select: { id: true }
     });
     if (!existing) return null;
@@ -100,12 +117,17 @@ export const ExpenseModel = {
     }
   },
 
-  /** Elimina un gasto por ID y devuelve el registro eliminado o null. */
-  async remove(id) {
-    if (!isValidUuid(id)) return null;
+  /** Elimina un gasto del usuario por ID y devuelve el registro eliminado o null. */
+  async remove(id, userId) {
+    if (!isValidUuid(id) || !isValidUuid(userId)) return null;
 
     const existing = await prisma.movimiento.findFirst({
-      where: { id, tipo: EXPENSE_TYPE },
+      where: {
+        id,
+        tipo: EXPENSE_TYPE,
+        usuario_id: userId,
+        cuenta: { usuario_id: userId }
+      },
       select: { id: true }
     });
     if (!existing) return null;

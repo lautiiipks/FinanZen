@@ -1,11 +1,11 @@
 import { ACCOUNT_TYPES, AccountModel } from '../models/account.model.js';
 import { isMissingValue, sendResponse } from '../utils/movement-validation.js';
 
-const REQUIRED_CREATE_FIELDS = ['usuario_id', 'nombre', 'tipo'];
+const REQUIRED_CREATE_FIELDS = ['nombre', 'tipo'];
 const UPDATABLE_FIELDS = ['nombre', 'tipo', 'activa'];
 
-/** Valida los campos de una cuenta según el modelo de datos. */
-const validateAccountState = async (account) => {
+/** Valida los campos de una cuenta y la pertenencia al usuario autenticado. */
+const validateAccountState = async (account, userId) => {
   const missing = REQUIRED_CREATE_FIELDS.filter((field) => isMissingValue(account[field]));
   if (missing.length > 0) {
     return {
@@ -31,14 +31,13 @@ const validateAccountState = async (account) => {
     };
   }
 
-  const user = await AccountModel.findUserById(account.usuario_id);
+  const user = await AccountModel.findUserById(userId);
   if (!user) {
-    return { error: 'El usuario especificado no existe' };
+    return { error: 'El usuario autenticado no existe' };
   }
 
   return {
     data: {
-      usuario_id: account.usuario_id,
       nombre: account.nombre.trim(),
       tipo: account.tipo,
       activa: account.activa ?? true
@@ -46,10 +45,10 @@ const validateAccountState = async (account) => {
   };
 };
 
-/** Lista todas las cuentas con soporte de filtros por usuario_id, tipo y activa. */
+/** Lista todas las cuentas del usuario autenticado con filtros por tipo y activa. */
 export const getAll = async (req, res) => {
   try {
-    const { usuario_id, tipo, activa } = req.query;
+    const { tipo, activa } = req.query;
 
     if (tipo !== undefined && !ACCOUNT_TYPES.includes(tipo)) {
       return sendResponse(
@@ -75,11 +74,10 @@ export const getAll = async (req, res) => {
       parsedActiva = activa === 'true';
     }
 
-    const accounts = await AccountModel.findAll({
-      usuario_id,
-      tipo,
-      activa: parsedActiva
-    });
+    const accounts = await AccountModel.findAll(
+      { tipo, activa: parsedActiva },
+      req.user.id
+    );
 
     return sendResponse(res, 200, 'ok', accounts);
   } catch (error) {
@@ -87,10 +85,10 @@ export const getAll = async (req, res) => {
   }
 };
 
-/** Obtiene una cuenta por su ID. */
+/** Obtiene una cuenta del usuario por su ID. */
 export const getById = async (req, res) => {
   try {
-    const account = await AccountModel.findById(req.params.id);
+    const account = await AccountModel.findById(req.params.id, req.user.id);
 
     if (!account) {
       return sendResponse(res, 404, 'error', null, 'Cuenta no encontrada');
@@ -102,29 +100,29 @@ export const getById = async (req, res) => {
   }
 };
 
-/** Crea una nueva cuenta validando campos obligatorios y tipo_cuenta. */
+/** Crea una nueva cuenta para el usuario autenticado. */
 export const create = async (req, res) => {
   try {
     const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body)
       ? req.body
       : {};
 
-    const validation = await validateAccountState(body);
+    const validation = await validateAccountState(body, req.user.id);
     if (validation.error) {
       return sendResponse(res, 400, 'error', null, validation.error);
     }
 
-    const created = await AccountModel.create(validation.data);
+    const created = await AccountModel.create(validation.data, req.user.id);
     return sendResponse(res, 201, 'ok', created);
   } catch (error) {
     return sendResponse(res, 500, 'error', null, 'Error interno del servidor');
   }
 };
 
-/** Actualiza parcialmente una cuenta existente mediante PATCH. */
+/** Actualiza parcialmente una cuenta existente del usuario mediante PATCH. */
 export const update = async (req, res) => {
   try {
-    const existing = await AccountModel.findById(req.params.id);
+    const existing = await AccountModel.findById(req.params.id, req.user.id);
     if (!existing) {
       return sendResponse(res, 404, 'error', null, 'Cuenta no encontrada');
     }
@@ -154,10 +152,10 @@ export const update = async (req, res) => {
       );
     }
 
-    const validation = await validateAccountState({
-      ...existing,
-      ...patchData
-    });
+    const validation = await validateAccountState(
+      { ...existing, ...patchData },
+      req.user.id
+    );
 
     if (validation.error) {
       return sendResponse(res, 400, 'error', null, validation.error);
@@ -168,22 +166,26 @@ export const update = async (req, res) => {
       updatesToPersist[field] = validation.data[field];
     }
 
-    const updated = await AccountModel.update(req.params.id, updatesToPersist);
+    const updated = await AccountModel.update(req.params.id, updatesToPersist, req.user.id);
+    if (!updated) {
+      return sendResponse(res, 404, 'error', null, 'Cuenta no encontrada');
+    }
+
     return sendResponse(res, 200, 'ok', updated);
   } catch (error) {
     return sendResponse(res, 500, 'error', null, 'Error interno del servidor');
   }
 };
 
-/** Elimina una cuenta si no tiene movimientos asociados. */
+/** Elimina una cuenta del usuario si no tiene movimientos asociados. */
 export const remove = async (req, res) => {
   try {
-    const existing = await AccountModel.findById(req.params.id);
+    const existing = await AccountModel.findById(req.params.id, req.user.id);
     if (!existing) {
       return sendResponse(res, 404, 'error', null, 'Cuenta no encontrada');
     }
 
-    if (await AccountModel.hasMovements(req.params.id)) {
+    if (await AccountModel.hasMovements(req.params.id, req.user.id)) {
       return sendResponse(
         res,
         400,
@@ -193,7 +195,11 @@ export const remove = async (req, res) => {
       );
     }
 
-    const deleted = await AccountModel.remove(req.params.id);
+    const deleted = await AccountModel.remove(req.params.id, req.user.id);
+    if (!deleted) {
+      return sendResponse(res, 404, 'error', null, 'Cuenta no encontrada');
+    }
+
     return sendResponse(res, 200, 'ok', deleted);
   } catch (error) {
     return sendResponse(res, 500, 'error', null, 'Error interno del servidor');

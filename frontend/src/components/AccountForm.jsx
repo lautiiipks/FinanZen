@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { create, update } from '../services/accounts.service.js';
-import { ACCOUNT_TYPES, MOCK_USER_ID } from '../constants/catalogs.js';
+import { ACCOUNT_TYPES } from '../constants/catalogs.js';
 
 /** Formulario para registrar o editar cuentas según el modelo de datos. */
 function AccountForm({ editingAccount, onCreated, onCancelEdit }) {
@@ -50,10 +50,7 @@ function AccountForm({ editingAccount, onCreated, onCancelEdit }) {
         resetForm();
         if (onCreated) onCreated('update');
       } else {
-        await create({
-          usuario_id: MOCK_USER_ID,
-          ...payload
-        });
+        await create(payload);
         resetForm();
         if (onCreated) onCreated('create');
       }

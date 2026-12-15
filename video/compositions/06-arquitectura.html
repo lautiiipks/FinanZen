@@ -1,0 +1,221 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Red Hat Display';
+      src: url('assets/fonts/red-hat-display-700.woff2') format('woff2');
+      font-weight: 400 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Commissioner';
+      src: url('assets/fonts/commissioner-400.woff2') format('woff2');
+      font-weight: 400 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Reddit Mono';
+      src: url('assets/fonts/reddit-mono-500.woff2') format('woff2');
+      font-weight: 400 700;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #f8f9ff;
+      font-family: 'Commissioner', sans-serif;
+      color: #0b1c30;
+    }
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(960px 620px at 50% 25%, rgba(213, 227, 253, 0.72), transparent 72%),
+        radial-gradient(880px 540px at 80% 85%, rgba(232, 244, 232, 0.78), transparent 70%);
+    }
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 96px 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .header-block {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .pill {
+      align-self: flex-start;
+      padding: 10px 24px;
+      border-radius: 9999px;
+      background: #d5e3fd;
+      color: #233144;
+      font-size: 30px;
+      font-weight: 600;
+    }
+    .title {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: 74px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #0b1c30;
+    }
+    .title .em {
+      color: #006037;
+    }
+    .arch-flow {
+      display: grid;
+      grid-template-columns: 1fr 56px 1fr 56px 1fr 56px 1fr;
+      align-items: stretch;
+      gap: 16px;
+    }
+    .arch-node {
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1.5px solid rgba(190, 201, 190, 0.6);
+      padding: 36px 30px;
+      box-shadow: 0 20px 46px rgba(11, 28, 48, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .node-layer {
+      font-family: 'Reddit Mono', monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #006037;
+    }
+    .node-tech {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0b1c30;
+    }
+    .node-detail {
+      font-size: 28px;
+      line-height: 1.4;
+      color: #3f4941;
+      margin-top: auto;
+    }
+    .arrow-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      color: #006037;
+    }
+    .pipeline-bar {
+      background: #0b1c30;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Reddit Mono', monospace;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .pipeline-bar .sep {
+      color: #7ee0a3;
+      margin: 0 22px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="arquitectura" data-width="1920" data-height="1080">
+    <div class="bg-grid" data-layout-ignore></div>
+
+    <div class="stage clip" id="arch-stage" data-start="0" data-duration="10">
+      <div class="header-block">
+        <div class="pill" id="ar-pill">Arquitectura tecnológica</div>
+        <h1 class="title" id="ar-title">
+          Construido con un stack <span class="em">moderno y tipado.</span>
+        </h1>
+      </div>
+
+      <div class="arch-flow">
+        <div class="arch-node" id="ar-n1">
+          <div class="node-layer">FRONTEND</div>
+          <div class="node-tech">React + Vite</div>
+          <p class="node-detail">Tailwind CSS, Axios y rutas protegidas con React Router.</p>
+        </div>
+
+        <div class="arrow-col" id="ar-a1" data-layout-ignore>→</div>
+
+        <div class="arch-node" id="ar-n2">
+          <div class="node-layer">BACKEND</div>
+          <div class="node-tech">Node.js + Express</div>
+          <p class="node-detail">API REST en arquitectura MVC con validación JWT por usuario.</p>
+        </div>
+
+        <div class="arrow-col" id="ar-a2" data-layout-ignore>→</div>
+
+        <div class="arch-node" id="ar-n3">
+          <div class="node-layer">ORM</div>
+          <div class="node-tech">Prisma 7</div>
+          <p class="node-detail">Esquema relacional tipado con adaptador PostgreSQL.</p>
+        </div>
+
+        <div class="arrow-col" id="ar-a3" data-layout-ignore>→</div>
+
+        <div class="arch-node" id="ar-n4">
+          <div class="node-layer">DATOS & AUTH</div>
+          <div class="node-tech">Supabase</div>
+          <p class="node-detail">Base PostgreSQL y Supabase Auth con verificación JWKS.</p>
+        </div>
+      </div>
+
+      <div class="pipeline-bar" id="ar-bar">
+        <span>React + Vite</span>
+        <span class="sep">→</span>
+        <span>Node.js + Express</span>
+        <span class="sep">→</span>
+        <span>Prisma 7</span>
+        <span class="sep">→</span>
+        <span>Supabase</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#ar-pill", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0)
+      .fromTo(
+        "#ar-title",
+        { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power4.out" },
+        0.15
+      )
+      .fromTo("#ar-n1", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 0.8)
+      .fromTo("#ar-a1", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 1.25)
+      .fromTo("#ar-n2", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 1.45)
+      .fromTo("#ar-a2", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 1.9)
+      .fromTo("#ar-n3", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 2.1)
+      .fromTo("#ar-a3", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 2.55)
+      .fromTo("#ar-n4", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 2.75)
+      .fromTo("#ar-bar", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 3.55)
+      // Highlight flow sequentially along the 4 layers
+      .to("#ar-n1", { borderColor: "#006037", y: -6, duration: 0.35 }, 4.6)
+      .to("#ar-n1", { borderColor: "rgba(190, 201, 190, 0.6)", y: 0, duration: 0.3 }, 5.5)
+      .to("#ar-n2", { borderColor: "#006037", y: -6, duration: 0.35 }, 5.55)
+      .to("#ar-n2", { borderColor: "rgba(190, 201, 190, 0.6)", y: 0, duration: 0.3 }, 6.45)
+      .to("#ar-n3", { borderColor: "#006037", y: -6, duration: 0.35 }, 6.5)
+      .to("#ar-n3", { borderColor: "rgba(190, 201, 190, 0.6)", y: 0, duration: 0.3 }, 7.4)
+      .to("#ar-n4", { borderColor: "#006037", y: -6, duration: 0.35 }, 7.45)
+      // Exit
+      .to("#arch-stage", { opacity: 0, y: -18, duration: 0.5, ease: "power3.in" }, 9.45);
+
+    window.__timelines["arquitectura"] = tl;
+  </script>
+</template>
